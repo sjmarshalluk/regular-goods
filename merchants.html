@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Regular Goods — Premium merch programs for beloved local businesses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght,SOFT@9..144,0,300..900,30..100;9..144,1,300..900,30..100&family=Geist:wght@300..700&family=Roboto+Flex:opsz,slnt,wdth,wght,GRAD@8..144,-10..0,25..151,100..1000,-200..150&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#fbf3e3;            /* page background */
+    --cream-2:#f5e9cf;          /* section block A (warm) */
+    --apricot:#f5c989;          /* section block B (mango) */
+    --butter:#f4d96a;           /* button + accent yellow */
+    --sky:#bcd6df;              /* details card blue */
+    --pine:#2a5b3e;             /* primary green ink */
+    --pine-2:#1f4630;           /* deep green */
+    --ink:#22271f;              /* near-black for body */
+    --ink-soft:#5a5d56;
+    --paper:#ffffff;
+    --rule:#e3dcc6;
+    --accent:oklch(0.68 0.16 38);  /* warm orange for hot accents */
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--cream);color:var(--ink);font-family:"Geist","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+
+  .container{max-width:1440px;margin:0 auto;padding:0 28px}
+
+  /* type */
+  .display{font-family:"Fraunces",Georgia,serif;font-weight:380;font-variation-settings:"opsz" 144,"SOFT" 50;letter-spacing:-0.018em;line-height:1.0}
+  h1,h2,h3,h4,h5,h6{
+    font-family:"Roboto Flex","Geist",sans-serif;
+    text-transform:uppercase;
+    font-weight:700;
+    letter-spacing:0;
+    font-variation-settings:"slnt" -10,"wdth" 80,"wght" 700,"GRAD" 100;
+  }
+  h1 em,h2 em,h3 em,h4 em,h5 em,h6 em{
+    text-transform:none;font-variation-settings:normal;
+    font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:380
+  }
+  .ital{font-style:italic;color:var(--pine)}
+
+  /* nav */
+  .nav{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:1px solid var(--rule)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;max-width:1440px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:22px;color:var(--pine);font-weight:500}
+  .brand-mark{width:28px;height:28px;border-radius:50%;background:var(--pine);color:var(--butter);display:grid;place-items:center;font-family:"Geist";font-style:normal;font-size:13px;font-weight:600}
+  .nav-links{display:flex;gap:26px;font-size:14px;color:var(--ink)}
+  .nav-links a:hover{color:var(--pine)}
+  .nav-cta{background:var(--pine);color:var(--cream);padding:9px 16px;border-radius:999px;font-size:13px;font-weight:500}
+
+  /* hero */
+  .hero{padding:70px 0 40px;text-align:center;position:relative}
+  .hero h1{font-size:clamp(48px,7.4vw,96px);line-height:1.02;margin:0 auto 22px;max-width:13ch;color:var(--pine)}
+  .hero h1 .underline{position:relative;display:inline-block;z-index:0}
+  .hero h1 .underline::before{content:"";position:absolute;left:-2%;right:-2%;bottom:0.04em;height:0.36em;background:var(--butter);z-index:-1;border-radius:6px;transform:rotate(-0.5deg)}
+  .hero h1 em{font-style:italic;color:var(--pine-2)}
+  .hero-sub{max-width:580px;margin:0 auto 26px;font-size:17px;line-height:1.55;color:var(--ink-soft)}
+  .hero-actions{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+  .btn-primary{display:inline-flex;align-items:center;gap:10px;background:var(--pine);color:var(--cream);padding:14px 22px;border-radius:999px;font-size:14px;font-weight:500;transition:transform .18s ease,background .18s ease}
+  .btn-primary:hover{background:var(--pine-2);transform:translateY(-1px)}
+  .btn-secondary{display:inline-flex;align-items:center;gap:8px;background:var(--cream-2);color:var(--ink);padding:14px 20px;border-radius:999px;font-size:14px;border:1px solid rgba(0,0,0,.08)}
+  .hero-tiny{font-size:12px;color:var(--ink-soft);margin-top:6px}
+
+  /* hero photo block */
+  .hero-photo{margin:48px auto 0;max-width:1080px;border-radius:24px;background:var(--apricot);padding:48px;aspect-ratio:16/8;display:grid;place-items:center;position:relative;overflow:hidden}
+  .hero-photo .ph-cap{position:absolute;left:24px;top:20px;font-size:12px;color:#7a4a18;background:rgba(255,255,255,.55);padding:6px 10px;border-radius:999px;font-weight:500}
+  .hero-photo .ph-center{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:22px;color:#7a4a18;text-align:center;background:rgba(255,255,255,.6);padding:14px 22px;border-radius:14px;border:1px dashed rgba(122,74,24,.4)}
+  .hero-stickers{position:absolute;inset:0;pointer-events:none}
+  .sticker{position:absolute;background:var(--paper);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.08);padding:10px 14px;font-size:12px;font-weight:500;display:flex;align-items:center;gap:8px}
+  .sticker .dot{width:8px;height:8px;border-radius:50%;background:var(--pine)}
+  .sticker.s1{top:14%;left:6%;transform:rotate(-6deg)}
+  .sticker.s2{bottom:18%;right:6%;transform:rotate(4deg)}
+
+  /* section title */
+  .sec-head{text-align:center;margin-bottom:36px}
+  .sec-head h2{font-size:clamp(34px,4.6vw,56px);line-height:1.05;color:var(--pine);margin:0 0 8px}
+  .sec-head h2 em{font-style:italic;color:var(--pine-2)}
+  .sec-head p{font-size:16px;color:var(--ink-soft);max-width:560px;margin:8px auto 0;line-height:1.5}
+
+  /* steps (3-up cards) */
+  .steps-section{padding:80px 0 40px}
+  .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .step-card{background:var(--paper);border-radius:18px;padding:28px;border:1px solid rgba(0,0,0,.04);box-shadow:0 1px 0 rgba(0,0,0,.03)}
+  .step-card .icon{width:44px;height:44px;border-radius:12px;background:var(--cream-2);display:grid;place-items:center;font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:22px;color:var(--pine);font-weight:500;margin-bottom:18px}
+  .step-card.featured .icon{background:var(--butter)}
+  .step-card h4{font-size:21px;margin:0 0 8px;color:var(--ink);font-weight:420}
+  .step-card p{margin:0;font-size:14.5px;line-height:1.55;color:var(--ink-soft)}
+  .step-card .pill{display:inline-block;margin-top:18px;background:var(--butter);color:var(--ink);padding:8px 14px;border-radius:999px;font-size:12px;font-weight:500}
+
+  /* alt rows (image + text alternating) */
+  .alt-section{padding:80px 0}
+  .alt-row{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:center;margin-bottom:24px}
+  .alt-row.flip{grid-template-columns:1fr 1.05fr}
+  .alt-row.flip .alt-img{order:2}
+  .alt-img{border-radius:22px;aspect-ratio:5/4;position:relative;overflow:hidden;display:grid;place-items:center;padding:24px}
+  .alt-img.peach{background:var(--apricot)}
+  .alt-img.cream{background:var(--cream-2)}
+  .alt-img.butter{background:var(--butter)}
+  .alt-img .cap{position:absolute;left:18px;top:16px;background:rgba(255,255,255,.65);font-size:11px;padding:5px 9px;border-radius:999px;color:#5a4316;font-weight:500}
+  .alt-img .center{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:18px;color:#5a4316;text-align:center;background:rgba(255,255,255,.65);padding:12px 18px;border-radius:12px;border:1px dashed rgba(90,67,22,.45);max-width:80%}
+  .alt-img .stamp{position:absolute;right:18px;top:16px;background:var(--paper);border-radius:50%;width:50px;height:50px;display:grid;place-items:center;font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:13px;color:var(--pine);transform:rotate(8deg);box-shadow:0 4px 12px rgba(0,0,0,.06);text-align:center;line-height:1}
+  .alt-text{padding:12px 28px}
+  .alt-text .kicker{display:inline-block;background:var(--cream-2);color:var(--pine);font-size:12px;padding:6px 12px;border-radius:999px;font-weight:500;margin-bottom:14px}
+  .alt-text h3{font-size:30px;margin:0 0 12px;color:var(--ink);line-height:1.15;font-weight:420}
+  .alt-text h3 em{font-style:italic;color:var(--pine)}
+  .alt-text p{margin:0;font-size:16px;line-height:1.6;color:var(--ink-soft);max-width:440px}
+
+  /* trusted-by row */
+  .trust{padding:50px 0;text-align:center}
+  .trust .label{font-family:"Fraunces",Georgia,serif;font-style:italic;color:var(--pine);font-size:22px;margin-bottom:22px}
+  .logo-row{display:flex;justify-content:center;align-items:center;gap:36px;flex-wrap:wrap;opacity:.85}
+  .logo-row .lg{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:18px;color:var(--ink-soft)}
+
+  /* about / details two-col */
+  .about-section{padding:64px 0 40px}
+  .about-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:32px;align-items:start}
+  .about-left h2{font-size:clamp(36px,4.6vw,56px);line-height:1.05;color:var(--pine);margin:0}
+  .about-left h2 em{font-style:italic;color:var(--pine-2)}
+  .about-left p{font-size:15.5px;color:var(--ink-soft);line-height:1.6;margin:18px 0 22px;max-width:340px}
+  .about-left .btn-primary{margin-top:6px}
+  .about-list{display:flex;flex-direction:column;gap:10px}
+  .about-row{background:var(--paper);border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:14px;border:1px solid rgba(0,0,0,.04)}
+  .about-row .ico{width:36px;height:36px;border-radius:10px;background:var(--cream-2);display:grid;place-items:center;font-family:"Fraunces",Georgia,serif;font-style:italic;color:var(--pine);font-size:16px;flex:0 0 auto}
+  .about-row strong{font-size:15px;color:var(--ink);font-weight:520;font-family:"Geist"}
+  .about-row span{font-size:13.5px;color:var(--ink-soft);display:block;margin-top:2px;line-height:1.45}
+
+  /* gift / cta strip */
+  .gift{padding:70px 0;text-align:left}
+  .gift-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:end}
+  .gift h2{font-size:clamp(38px,5vw,68px);line-height:1.02;color:var(--pine);margin:0 0 14px;max-width:11ch}
+  .gift h2 em{font-style:italic}
+  .gift p{font-size:16px;color:var(--ink-soft);max-width:440px;line-height:1.55;margin:0 0 22px}
+  .gift .btn-primary{background:var(--butter);color:var(--ink-soft);color:var(--pine-2)}
+  .gift .btn-primary:hover{background:#ebcd5b}
+  .gift-aside{background:var(--cream-2);border-radius:18px;padding:22px;font-size:14px;color:var(--ink-soft);line-height:1.5}
+  .gift-aside strong{color:var(--ink);font-weight:520;font-family:"Geist"}
+  .gift-aside ul{margin:10px 0 0;padding:0;list-style:none}
+  .gift-aside li{padding:6px 0;border-top:1px solid rgba(0,0,0,.06);display:flex;align-items:center;gap:8px;font-size:13.5px}
+  .gift-aside li::before{content:"✓";color:var(--pine);font-weight:600}
+
+  /* details (blue card) */
+  .details{padding:40px 0 90px}
+  .details-card{background:var(--sky);border-radius:24px;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+  .details-card h2{font-size:clamp(34px,4.6vw,52px);line-height:1.05;color:var(--pine-2);margin:0 0 18px}
+  .details-card h2 em{font-style:italic}
+  .details-card .det-list{display:flex;flex-direction:column;gap:12px}
+  .det-item{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--ink);line-height:1.5}
+  .det-item .b{font-weight:520;color:var(--pine-2)}
+  .det-item .ico{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.6);display:grid;place-items:center;font-size:12px;color:var(--pine-2);flex:0 0 auto;margin-top:2px}
+  .details-img{background:var(--paper);border-radius:18px;aspect-ratio:5/4;display:grid;place-items:center;padding:20px;position:relative;overflow:hidden}
+  .details-img .center{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:16px;color:var(--ink-soft);text-align:center;background:var(--cream);padding:10px 14px;border-radius:10px;border:1px dashed var(--rule)}
+  .details-img .cap{position:absolute;left:14px;top:14px;background:var(--cream-2);font-size:11px;padding:5px 9px;border-radius:999px;color:var(--pine-2);font-weight:500}
+
+  /* faq */
+  .faq{padding:60px 0;background:var(--cream-2)}
+  .faq-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:40px;align-items:start}
+  .faq h2{font-size:clamp(34px,4.6vw,52px);line-height:1.05;color:var(--pine);margin:0}
+  .faq h2 em{font-style:italic;color:var(--pine-2)}
+  .faq-list{display:flex;flex-direction:column;gap:10px}
+  .faq-item{background:var(--paper);border-radius:14px;padding:18px 22px}
+  .faq-item h4{margin:0 0 6px;font-size:17px;color:var(--ink);font-weight:480}
+  .faq-item p{margin:0;font-size:14.5px;line-height:1.55;color:var(--ink-soft)}
+
+  /* footer */
+  footer{background:var(--pine-2);color:var(--cream);padding:56px 0 26px}
+  .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:32px}
+  .foot-brand{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:36px;line-height:1;margin:0 0 10px;color:var(--butter)}
+  .foot-tag{font-size:14px;color:#cbd9c9;max-width:280px;line-height:1.5}
+  .foot-col h6{font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:#a4b6a6;margin:0 0 12px;font-family:"Geist";font-weight:500}
+  .foot-col ul{list-style:none;margin:0;padding:0}
+  .foot-col li{padding:5px 0;font-size:14px;color:#cbd9c9}
+  .foot-col a:hover{color:var(--butter)}
+  .foot-bottom{margin-top:36px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;font-size:12px;color:#a4b6a6}
+
+  /* responsive */
+  @media (max-width: 900px){
+    .nav-links{display:none}
+    .steps-grid{grid-template-columns:1fr}
+    .alt-row, .alt-row.flip{grid-template-columns:1fr;gap:18px}
+    .alt-row.flip .alt-img{order:0}
+    .alt-text{padding:0}
+    .about-grid{grid-template-columns:1fr}
+    .gift-grid{grid-template-columns:1fr}
+    .details-card{grid-template-columns:1fr;padding:28px}
+    .faq-grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:24px}
+    .hero-photo{padding:24px}
+    .sticker.s1, .sticker.s2{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== NAV ========== -->
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">R</span>
+      <span>Regular Goods</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#why">Why us</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+      <a href="breweries.html">Directory</a>
+    </nav>
+    <a href="#cta" class="nav-cta">Free preview →</a>
+  </div>
+</header>
+
+<!-- ========== HERO ========== -->
+<section class="hero" data-screen-label="01 Hero">
+  <div class="container">
+    <h1>You have <span class="underline">fans.</span><br/>Let them <em>show it.</em></h1>
+    <p class="hero-sub">Premium online merch, fully managed. We build the store, ship every order, and send you monthly payouts — no inventory, no headaches.</p>
+    <div class="hero-actions">
+      <a href="#cta" class="btn-primary">Get my free preview →</a>
+      <a href="#how" class="btn-secondary">See how it works</a>
+    </div>
+    <div class="hero-tiny">Custom mockup in 48 hours · No meetings · No upfront cost</div>
+
+    <div class="hero-photo" aria-hidden="true">
+      <span class="ph-cap">Hero photo</span>
+      <span class="ph-center">[ wide cinematic shot — happy customer wearing the<br/>brand’s tee outside the taproom or coffee bar ]</span>
+      <div class="hero-stickers">
+        <div class="sticker s1"><span class="dot"></span> Ships in 3–5 days</div>
+        <div class="sticker s2"><span class="dot"></span> Avg. $1,200/mo payout</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== STEPS ========== -->
+<section class="steps-section" id="how" data-screen-label="02 Steps">
+  <div class="container">
+    <div class="sec-head">
+      <h2>From logo to live store, <em>in 3 simple steps.</em></h2>
+      <p>No software to learn. No inventory to buy. We handle the build, the printing, the shipping, and the support — you collect the payout.</p>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="icon">01</div>
+        <h4>Send your logo</h4>
+        <p>Tell us about your brand. We'll design a custom storefront concept around your identity — usually delivered within 48 hours, no meetings required.</p>
+      </div>
+      <div class="step-card">
+        <div class="icon">02</div>
+        <h4>Approve &amp; launch</h4>
+        <p>Review the preview, request tweaks, and approve. Your store goes live with your domain, your products, and your branding fully wired up.</p>
+      </div>
+      <div class="step-card featured">
+        <div class="icon">03</div>
+        <h4>Receive monthly payouts</h4>
+        <p>Orders come in, we print and ship them automatically, and you receive your share of profits every month. That's it — fully hands-off.</p>
+        <span class="pill">Avg. $1,200/mo per partner</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ALT ROWS ========== -->
+<section class="alt-section" id="why" data-screen-label="03 Why">
+  <div class="container">
+    <div class="sec-head">
+      <h2>Built for brands<br/>people <em>already love.</em></h2>
+      <p>The kind of merch your customers actually want to wear and gift — not throwaway promotional swag.</p>
+    </div>
+
+    <div class="alt-row">
+      <div class="alt-img peach">
+        <span class="cap">Premium blanks</span>
+        <span class="center">[ folded heavyweight tees in stack —<br/>Comfort Colors, Bella+Canvas, AS Colour ]</span>
+        <div class="stamp">Retail<br/>quality</div>
+      </div>
+      <div class="alt-text">
+        <span class="kicker">Quality matters</span>
+        <h3>Cheap merch <em>hurts good brands.</em></h3>
+        <p>We use premium retail-quality blanks from Comfort Colors, Bella+Canvas, and AS Colour. Soft fabrics, modern fits, products your customers will keep wearing for years — not toss after one wash.</p>
+      </div>
+    </div>
+
+    <div class="alt-row flip">
+      <div class="alt-img cream">
+        <span class="cap">Print-on-demand</span>
+        <span class="center">[ printer mid-press —<br/>shirt pulling off the platen, ink fresh ]</span>
+      </div>
+      <div class="alt-text">
+        <span class="kicker">Zero inventory</span>
+        <h3>No boxes <em>in the back room.</em></h3>
+        <p>Every order is printed, packed, and shipped automatically as it comes in. Nothing for you to store, nothing to count, nothing to write off at the end of the year.</p>
+      </div>
+    </div>
+
+    <div class="alt-row">
+      <div class="alt-img butter">
+        <span class="cap">Seasonal drops</span>
+        <span class="center">[ flat-lay — fall hoodie, camp mug,<br/>5-panel cap, sticker pack ]</span>
+        <div class="stamp">Fall<br/>'26</div>
+      </div>
+      <div class="alt-text">
+        <span class="kicker">Always fresh</span>
+        <h3>New drops, <em>not the same old.</em></h3>
+        <p>We rotate the lineup with seasonal drops and limited runs — so customers have a reason to come back, and your store doesn't go stale.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TRUSTED BY ========== -->
+<section class="trust">
+  <div class="container">
+    <p class="label">Loved by independent brands across the Pacific Northwest</p>
+    <div class="logo-row">
+      <span class="lg">Cedar &amp; Stone</span>
+      <span class="lg">Foghorn Roasters</span>
+      <span class="lg">Trailhead Bake</span>
+      <span class="lg">Northwall Brewing</span>
+      <span class="lg">Salt &amp; Vinyl</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ABOUT / WHAT'S INCLUDED ========== -->
+<section class="about-section" id="about" data-screen-label="04 About">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-left">
+        <h2>About our<br/><em>program</em></h2>
+        <p>We turn customer loyalty into a quiet, reliable revenue stream — fully managed from design to delivery. You stay focused on running your business; we handle the merch.</p>
+        <a href="#cta" class="btn-primary">Request my free preview →</a>
+      </div>
+
+      <div class="about-list">
+        <div class="about-row">
+          <div class="ico">a</div>
+          <div>
+            <strong>A custom-branded online store</strong>
+            <span>Designed around your identity, hosted and maintained for you</span>
+          </div>
+        </div>
+        <div class="about-row">
+          <div class="ico">b</div>
+          <div>
+            <strong>Premium products, on demand</strong>
+            <span>Apparel, hats, mugs &amp; more — printed and shipped per order</span>
+          </div>
+        </div>
+        <div class="about-row">
+          <div class="ico">c</div>
+          <div>
+            <strong>Fulfillment &amp; support, handled</strong>
+            <span>Returns, exchanges, address fixes — all on us</span>
+          </div>
+        </div>
+        <div class="about-row">
+          <div class="ico">d</div>
+          <div>
+            <strong>Monthly payouts on revenue share</strong>
+            <span>No upfront fee. You earn your share, every month.</span>
+          </div>
+        </div>
+        <div class="about-row">
+          <div class="ico">e</div>
+          <div>
+            <strong>Seasonal drops &amp; ongoing tweaks</strong>
+            <span>We refresh the lineup so your store doesn't go stale</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== GIFT / CTA STRIP ========== -->
+<section class="gift" id="cta" data-screen-label="05 CTA">
+  <div class="container">
+    <div class="gift-grid">
+      <div>
+        <h2>See what your<br/>brand <em>could become.</em></h2>
+        <p>We'll build a free custom preview of your online merch store within 48 hours. No meetings, no pressure, no upfront cost — just a clear look at a new revenue stream.</p>
+        <a href="#" class="btn-primary">Request my free preview →</a>
+      </div>
+      <div class="gift-aside">
+        <strong>What you'll get back in 48 hours</strong>
+        <ul>
+          <li>A custom storefront mockup</li>
+          <li>3–5 product concepts on premium blanks</li>
+          <li>Projected payout estimate</li>
+          <li>Zero obligation — keep it or pass</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== DETAILS (blue card) ========== -->
+<section class="details">
+  <div class="container">
+    <div class="details-card">
+      <div>
+        <h2>Program <em>details</em></h2>
+        <div class="det-list">
+          <div class="det-item">
+            <div class="ico">$</div>
+            <div><span class="b">No upfront cost.</span> We launch on revenue share — we cover design, build, hosting, fulfillment, and support.</div>
+          </div>
+          <div class="det-item">
+            <div class="ico">⏱</div>
+            <div><span class="b">48-hour turnaround.</span> Your custom preview lands in your inbox within two business days of signup.</div>
+          </div>
+          <div class="det-item">
+            <div class="ico">📦</div>
+            <div><span class="b">Ships in 3–5 days.</span> Orders are printed and shipped within five business days, anywhere in the U.S.</div>
+          </div>
+          <div class="det-item">
+            <div class="ico">↻</div>
+            <div><span class="b">Easy out.</span> No long-term lock-in. If it's not working, walk away — no penalties, no fine print.</div>
+          </div>
+        </div>
+      </div>
+      <div class="details-img">
+        <span class="cap">Sample drop</span>
+        <span class="center">[ photo — folded heritage tee on cedar table,<br/>kraft mailer with branded sticker ]</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section class="faq" id="faq" data-screen-label="06 FAQ">
+  <div class="container">
+    <div class="faq-grid">
+      <h2>Common <em>questions</em></h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h4>Do we need to hold any inventory?</h4>
+          <p>Nope. Every product is made to order and shipped individually. Nothing to buy, nothing to store, nothing to write off.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Do we manage the orders ourselves?</h4>
+          <p>No. We handle fulfillment workflows and customer support — returns, exchanges, address fixes, the whole thing.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Is there an upfront fee?</h4>
+          <p>No. Most partners launch on revenue share — we cover design, build, and hosting; you receive your share of profits each month.</p>
+        </div>
+        <div class="faq-item">
+          <h4>What do you actually need from us?</h4>
+          <p>Usually just your logo and approval. We handle design, build, fulfillment, and ongoing improvements from there.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer data-screen-label="07 Footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h3 class="foot-brand">Regular Goods.</h3>
+        <p class="foot-tag">Helping independent brands turn loyalty into revenue. Built in the Pacific Northwest, shipping nationwide.</p>
+      </div>
+      <div class="foot-col">
+        <h6>Program</h6>
+        <ul>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#why">Why us</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h6>Directory</h6>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="breweries.html">All breweries</a></li>
+          <li><a href="index.html#regions">Regions</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h6>Connect</h6>
+        <ul>
+          <li><a href="mailto:hello@northboundsupply.com">hello@northboundsupply.com</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#cta">Contact</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h6>Legal</h6>
+        <ul>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Regular Goods Co.</span>
+      <span>Pacific Northwest</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

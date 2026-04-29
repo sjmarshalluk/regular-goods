@@ -1,0 +1,1195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Northbound Supply — Merch from the best independent breweries in Washington</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght,SOFT@9..144,0,300..900,30..100;9..144,1,300..900,30..100&family=Geist:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<style>
+  :root{
+    --cream:#ffffff;
+    --cream-2:#f5f3ee;
+    --paper:#ffffff;
+    --apricot:#f5c989;
+    --butter:#f4d96a;
+    --sky:#bcd6df;
+    --moss:#aebd9d;
+    --rust:#c97a4a;
+    --pine:#1a3a2a;
+    --pine-2:#0f2a1d;
+    --ink:#0e0f0c;
+    --ink-soft:#4a4d46;
+    --ink-mute:#8a8a80;
+    --rule:#ececea;
+    --rule-soft:#f3f3f0;
+    --accent:var(--butter);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--cream);color:var(--ink);
+    font-family:"Geist","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+
+  .container{max-width:1280px;margin:0 auto;padding:0 28px}
+  .container-wide{max-width:1440px;margin:0 auto;padding:0 28px}
+
+  /* type */
+  h1,h2,h3,h4,h5{font-family:"Geist","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:600;letter-spacing:-0.022em}
+  .ital{font-style:italic;color:var(--pine);font-family:"Fraunces",Georgia,serif;font-weight:380}
+  .mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-weight:500;
+    letter-spacing:0.06em;text-transform:uppercase;font-size:11px}
+
+  /* ============ NAV ============ */
+  .nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--rule)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;
+    padding:14px 28px;max-width:1440px;margin:0 auto;gap:24px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:"Geist",sans-serif;
+    font-size:18px;color:var(--pine);font-weight:600;letter-spacing:-0.01em;flex:0 0 auto}
+  .brand-mark{width:30px;height:30px;border-radius:50%;background:var(--pine);
+    color:var(--accent);display:grid;place-items:center;font-family:"Geist";
+    font-style:normal;font-size:13px;font-weight:600}
+  .nav-links{display:flex;gap:24px;font-size:14px;color:var(--ink);flex:1;justify-content:center}
+  .nav-links a{padding:6px 0;position:relative}
+  .nav-links a:hover{color:var(--pine)}
+  .nav-search{display:flex;align-items:center;gap:8px;background:var(--paper);
+    border:1px solid var(--rule);border-radius:999px;padding:8px 14px;width:240px;
+    color:var(--ink-soft);font-size:13px}
+  .nav-search input{border:0;outline:0;background:transparent;flex:1;font:inherit;color:var(--ink)}
+  .nav-search svg{flex:0 0 auto}
+  .nav-right{display:flex;align-items:center;gap:14px;flex:0 0 auto}
+  .nav-mini{font-size:12px;color:var(--ink-soft)}
+  .nav-mini a:hover{color:var(--pine)}
+
+  /* ============ ANNOUNCEMENT BAR ============ */
+  .annc{background:var(--pine);color:var(--cream);text-align:center;padding:8px 16px;
+    font-size:12.5px;letter-spacing:0.02em}
+  .annc strong{color:var(--accent);font-weight:500;font-family:"Fraunces",Georgia,serif;
+    font-style:italic;font-size:14px;margin-right:6px}
+
+  /* ============ HERO ============ */
+  .hero{padding:60px 0 40px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:end}
+  .hero-copy{padding-bottom:32px}
+  .hero-eyebrow{display:inline-flex;align-items:center;gap:10px;background:var(--cream-2);
+    color:var(--pine);padding:8px 14px;border-radius:999px;font-size:12px;font-weight:500;
+    margin-bottom:24px}
+  .hero-eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--pine)}
+  .hero h1{font-size:clamp(48px,6.4vw,92px);line-height:0.98;margin:0 0 28px;
+    color:var(--pine);font-weight:700;letter-spacing:-0.028em;max-width:16ch}
+  .hero h1 em{font-family:"Fraunces",Georgia,serif;font-style:italic;color:var(--pine-2);font-weight:380;letter-spacing:-0.018em}
+  .hero h1 .swipe{position:relative;display:inline-block;z-index:0}
+  .hero h1 .swipe::before{content:"";position:absolute;left:-2%;right:-2%;bottom:0.06em;
+    height:0.36em;background:var(--accent);z-index:-1;border-radius:6px;transform:rotate(-0.5deg)}
+  .hero-sub{max-width:480px;font-size:17px;line-height:1.55;color:var(--ink-soft);margin:0 0 28px}
+  .hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .btn-primary{display:inline-flex;align-items:center;gap:10px;background:var(--pine);
+    color:var(--cream);padding:14px 22px;border-radius:999px;font-size:14px;font-weight:500;
+    transition:transform .18s ease,background .18s ease}
+  .btn-primary:hover{background:var(--pine-2);transform:translateY(-1px)}
+  .btn-secondary{display:inline-flex;align-items:center;gap:8px;background:transparent;
+    color:var(--ink);padding:14px 0;font-size:14px;border-bottom:1.5px solid var(--ink)}
+  .btn-secondary:hover{color:var(--pine);border-bottom-color:var(--pine)}
+
+  .hero-stats{display:flex;gap:36px;margin-top:48px;padding-top:24px;border-top:1px solid var(--rule)}
+  .hero-stat .n{font-family:"Geist",sans-serif;font-size:32px;line-height:1;color:var(--pine);
+    font-weight:600;letter-spacing:-0.02em}
+  .hero-stat .l{font-size:12px;color:var(--ink-soft);margin-top:6px;display:block}
+
+  .hero-photo{aspect-ratio:4/5;border-radius:24px;background:var(--apricot);position:relative;
+    overflow:hidden;display:grid;place-items:center}
+  .hero-photo .cap{position:absolute;left:18px;top:18px;background:rgba(255,255,255,.6);
+    padding:6px 10px;border-radius:999px;font-size:11px;color:#7a4a18;font-weight:500}
+  .hero-photo .center{font-family:"Geist",sans-serif;font-size:13px;font-weight:500;
+    color:#7a4a18;text-align:center;background:rgba(255,255,255,.65);padding:12px 18px;
+    border-radius:12px;border:1px dashed rgba(122,74,24,.4);max-width:80%;letter-spacing:0.02em}
+  .hero-photo .float{position:absolute;background:var(--paper);border-radius:14px;padding:10px 14px;
+    box-shadow:0 8px 24px rgba(0,0,0,.1);font-size:12px;display:flex;align-items:center;gap:10px}
+  .hero-photo .float.f1{bottom:18px;left:18px;transform:rotate(-3deg)}
+  .hero-photo .float.f1 .dot{width:8px;height:8px;border-radius:50%;background:var(--pine)}
+  .hero-photo .stamp{position:absolute;right:20px;top:20px;background:var(--paper);
+    border-radius:50%;width:84px;height:84px;display:grid;place-items:center;
+    font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:14px;color:var(--pine);
+    transform:rotate(8deg);box-shadow:0 6px 20px rgba(0,0,0,.08);text-align:center;line-height:1.1;font-weight:500}
+  .hero-photo .float strong{font-family:"Geist",sans-serif;font-style:normal;
+    color:var(--pine);font-weight:600;margin-right:4px;letter-spacing:-0.01em}
+
+  /* ============ TICKER ============ */
+  .ticker{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+    background:var(--cream);overflow:hidden;margin-top:24px}
+  .ticker-track{display:flex;gap:48px;padding:14px 0;white-space:nowrap;
+    animation:tick 60s linear infinite;
+    font-family:"Geist",sans-serif;font-size:14px;
+    color:var(--ink-soft);font-weight:500;letter-spacing:-0.005em}
+  .ticker-track span{display:inline-flex;align-items:center;gap:14px}
+  .ticker-track span::after{content:"✦";color:var(--rust);font-size:11px;font-style:normal}
+  @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ============ SECTION ============ */
+  section{padding:80px 0}
+  .sec-head{display:flex;align-items:end;justify-content:space-between;gap:24px;
+    margin-bottom:36px;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+  .sec-head .left{flex:1}
+  .sec-head h2{font-size:clamp(30px,3.8vw,46px);line-height:1.04;color:var(--ink);
+    margin:0 0 4px;font-weight:600;letter-spacing:-0.026em}
+  .sec-head h2 em{font-family:"Fraunces",Georgia,serif;font-style:italic;color:var(--pine);font-weight:380;letter-spacing:-0.018em}
+  .sec-head .sub{font-size:15px;color:var(--ink-soft);max-width:540px;margin:8px 0 0;line-height:1.5}
+  .sec-head .more{font-size:13px;color:var(--ink);font-weight:500;flex:0 0 auto;display:flex;
+    align-items:center;gap:6px;border-bottom:1.5px solid var(--ink);padding-bottom:2px;
+    transition:color .15s,border-color .15s}
+  .sec-head .more:hover{color:var(--pine);border-color:var(--pine)}
+  .sec-num{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.14em;
+    text-transform:uppercase;color:var(--ink-mute);margin-bottom:8px;display:block}
+
+  /* ============ FEATURED BREWERIES ============ */
+  .breweries-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .brew-card{background:var(--paper);border-radius:18px;padding:18px;display:flex;
+    flex-direction:column;gap:14px;border:1px solid rgba(0,0,0,.04);transition:transform .2s ease}
+  .brew-card:hover{transform:translateY(-2px)}
+  .brew-logo{aspect-ratio:1/1;border-radius:12px;background:var(--cream-2);display:grid;
+    place-items:center;font-family:"Geist",sans-serif;
+    color:var(--pine);font-size:18px;line-height:1.1;text-align:center;padding:14px;font-weight:600;letter-spacing:-0.01em}
+  .brew-card.c1 .brew-logo{background:var(--apricot);color:#5a4316}
+  .brew-card.c2 .brew-logo{background:var(--moss);color:var(--pine-2)}
+  .brew-card.c3 .brew-logo{background:var(--sky);color:var(--pine-2)}
+  .brew-card.c4 .brew-logo{background:var(--butter);color:var(--pine-2)}
+  .brew-card.c5 .brew-logo{background:var(--rust);color:#fbf3e3}
+  .brew-card.c6 .brew-logo{background:var(--cream-2);color:var(--pine)}
+  .brew-meta .city{font-size:11px;color:var(--ink-mute);letter-spacing:0.06em;
+    text-transform:uppercase;font-family:"JetBrains Mono",monospace;font-weight:500}
+  .brew-meta h4{font-size:16px;margin:4px 0 6px;color:var(--ink);font-weight:600;line-height:1.2;letter-spacing:-0.01em}
+  .brew-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .brew-tags span{font-size:11px;color:var(--ink-soft);background:var(--cream-2);
+    padding:3px 8px;border-radius:999px}
+  .brew-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;
+    padding-top:14px;border-top:1px solid var(--rule-soft);font-size:13px;font-weight:500;
+    color:var(--pine)}
+  .brew-foot .arr{transition:transform .18s ease}
+  .brew-card:hover .brew-foot .arr{transform:translateX(4px)}
+
+  /* ============ NEW MERCH GRID ============ */
+  .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .product-grid.dense3{grid-template-columns:repeat(3,1fr)}
+  .prod-card{background:var(--paper);border-radius:14px;overflow:hidden;border:1px solid rgba(0,0,0,.04);
+    transition:transform .2s ease,box-shadow .2s ease;display:flex;flex-direction:column;
+    position:relative}
+  .prod-card:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,.06)}
+  .prod-img{aspect-ratio:4/5;position:relative;overflow:hidden;display:grid;place-items:center;padding:18px}
+  .prod-img.peach{background:var(--apricot)}
+  .prod-img.cream{background:var(--cream-2)}
+  .prod-img.butter{background:var(--butter)}
+  .prod-img.sky{background:var(--sky)}
+  .prod-img.moss{background:var(--moss)}
+  .prod-img.rust{background:var(--rust)}
+  .prod-img.pine{background:var(--pine);color:var(--cream)}
+  .prod-img .ph-cap{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.65);
+    color:var(--ink);font-size:10px;padding:4px 8px;border-radius:999px;font-weight:500;
+    font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:0.06em}
+  .prod-img.pine .ph-cap{background:rgba(255,255,255,.18);color:var(--cream)}
+  .prod-img.rust .ph-cap{color:#3a1c0c}
+  .prod-img .ph-center{font-family:"Geist",sans-serif;font-size:12px;font-weight:500;
+    color:rgba(0,0,0,.55);text-align:center;line-height:1.3;letter-spacing:0.01em}
+  .prod-img.pine .ph-center,.prod-img.rust .ph-center{color:rgba(255,255,255,.7)}
+  .prod-img .badge{position:absolute;right:12px;top:12px;background:var(--paper);color:var(--pine);
+    font-family:"Geist",sans-serif;font-size:11px;
+    padding:5px 10px;border-radius:999px;font-weight:600;letter-spacing:-0.005em}
+  .prod-img .badge.new{background:var(--accent);color:var(--pine-2)}
+  .prod-meta{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px}
+  .prod-brewery{font-size:11px;color:var(--ink-mute);letter-spacing:0.06em;
+    text-transform:uppercase;font-family:"JetBrains Mono",monospace;font-weight:500}
+  .prod-title{font-family:"Geist",sans-serif;font-size:15px;color:var(--ink);
+    line-height:1.3;font-weight:500;margin:2px 0;letter-spacing:-0.01em}
+  .prod-foot{display:flex;align-items:center;justify-content:space-between;margin-top:8px;
+    padding-top:10px;border-top:1px solid var(--rule-soft)}
+  .prod-price{font-size:15px;color:var(--pine);font-weight:500}
+  .prod-cta{font-size:12.5px;color:var(--ink-soft);display:flex;align-items:center;gap:5px;
+    font-weight:500;transition:color .15s ease}
+  .prod-card:hover .prod-cta{color:var(--pine)}
+  .prod-cta .arr{transition:transform .18s ease}
+  .prod-card:hover .prod-cta .arr{transform:translateX(3px)}
+
+  /* shop-at hover overlay */
+  .shop-at{position:absolute;left:12px;right:12px;bottom:12px;background:var(--pine);color:var(--cream);
+    padding:10px 14px;border-radius:10px;font-size:13px;font-weight:500;display:flex;
+    align-items:center;justify-content:space-between;gap:8px;
+    opacity:0;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease;
+    box-shadow:0 8px 24px rgba(0,0,0,.18)}
+  .prod-card:hover .shop-at{opacity:1;transform:translateY(0)}
+  .shop-at em{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:380;color:var(--accent)}
+
+  /* ============ CATEGORIES ============ */
+  .cat-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+  .cat-card{aspect-ratio:1/1.1;border-radius:18px;display:flex;flex-direction:column;
+    justify-content:space-between;padding:18px;text-align:left;transition:transform .2s ease,
+    box-shadow .2s ease;position:relative;overflow:hidden}
+  .cat-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(0,0,0,.08)}
+  .cat-card .cat-pic{font-family:"Geist",sans-serif;font-size:12px;font-weight:500;
+    opacity:.6;align-self:center;text-align:center;flex:1;display:grid;place-items:center;letter-spacing:0.02em}
+  .cat-card .cat-name{font-family:"Geist",sans-serif;font-size:22px;font-weight:600;
+    letter-spacing:-0.022em;line-height:1.05}
+  .cat-card .cat-count{font-size:11px;font-family:"JetBrains Mono",monospace;
+    letter-spacing:0.06em;text-transform:uppercase;font-weight:500;opacity:.55;margin-top:4px}
+  .cat-card.c-tee{background:var(--apricot);color:#5a4316}
+  .cat-card.c-hood{background:var(--moss);color:var(--pine-2)}
+  .cat-card.c-hat{background:var(--butter);color:var(--pine-2)}
+  .cat-card.c-glass{background:var(--sky);color:var(--pine-2)}
+  .cat-card.c-stick{background:var(--rust);color:#fbf3e3}
+  .cat-card.c-gift{background:var(--cream-2);color:var(--pine)}
+
+  /* ============ EDITORIAL FEATURE (BREWERY SPOTLIGHT) ============ */
+  .editorial{background:var(--pine);color:var(--cream);padding:96px 0;margin-top:24px}
+  .editorial-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
+  .editorial .eyebrow{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.14em;
+    text-transform:uppercase;color:var(--accent);margin-bottom:20px;display:flex;align-items:center;
+    gap:10px}
+  .editorial .eyebrow::before{content:"";width:24px;height:1px;background:var(--accent);
+    display:inline-block}
+  .editorial h2{font-size:clamp(36px,4.4vw,56px);line-height:1.02;color:var(--cream);margin:0 0 22px;
+    font-weight:600;letter-spacing:-0.028em}
+  .editorial h2 em{font-family:"Fraunces",Georgia,serif;font-style:italic;color:var(--accent);font-weight:380;letter-spacing:-0.018em}
+  .editorial p{font-size:16px;line-height:1.65;color:#dcd3bf;max-width:480px;margin:0 0 14px}
+  .editorial .deck{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:21px;
+    line-height:1.4;color:var(--accent);max-width:460px;margin:0 0 20px;font-weight:340}
+  .editorial-cta{display:inline-flex;align-items:center;gap:10px;background:var(--accent);
+    color:var(--pine-2);padding:14px 22px;border-radius:999px;font-size:14px;font-weight:500;
+    margin-top:14px;transition:transform .18s ease}
+  .editorial-cta:hover{transform:translateY(-1px)}
+  .editorial-photo{aspect-ratio:4/5;border-radius:24px;background:var(--rust);position:relative;
+    overflow:hidden;display:grid;place-items:center}
+  .editorial-photo .cap{position:absolute;left:18px;top:18px;background:rgba(255,255,255,.7);
+    padding:6px 10px;border-radius:999px;font-size:11px;color:#3a1c0c;font-weight:500;
+    font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:0.06em}
+  .editorial-photo .center{font-family:"Geist",sans-serif;font-size:13px;font-weight:500;
+    color:#3a1c0c;text-align:center;background:rgba(255,255,255,.7);padding:12px 18px;
+    border-radius:12px;border:1px dashed rgba(58,28,12,.4);max-width:80%;letter-spacing:0.02em}
+  .editorial-photo .stamp{position:absolute;right:20px;bottom:20px;background:var(--cream);
+    border-radius:50%;width:96px;height:96px;display:grid;place-items:center;
+    font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:13px;color:var(--pine);
+    transform:rotate(-6deg);text-align:center;line-height:1.1;font-weight:500;
+    box-shadow:0 8px 24px rgba(0,0,0,.18)}
+
+  /* ============ REGION MAP ============ */
+  .region-section{background:var(--cream-2);padding:96px 0;margin:0}
+  .region-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:center}
+  .region-copy h2{font-size:clamp(34px,4.4vw,52px);line-height:1.02;color:var(--ink);margin:0 0 20px;
+    font-weight:600;letter-spacing:-0.028em}
+  .region-copy h2 em{font-family:"Fraunces",Georgia,serif;font-style:italic;color:var(--pine);font-weight:380;letter-spacing:-0.018em}
+  .region-copy p{font-size:16px;line-height:1.6;color:var(--ink-soft);max-width:420px;margin:0 0 28px}
+  .region-list{display:flex;flex-direction:column;gap:8px;margin-top:24px}
+  .region-item{display:flex;align-items:center;justify-content:space-between;
+    padding:14px 16px;background:var(--paper);border-radius:12px;font-size:14.5px;
+    color:var(--ink);transition:transform .15s ease,background .15s ease;cursor:pointer}
+  .region-item:hover{background:var(--paper);transform:translateX(4px)}
+  .region-item .left{display:flex;align-items:center;gap:12px}
+  .region-item .swatch{width:14px;height:14px;border-radius:4px}
+  .region-item .name{font-weight:500}
+  .region-item .count{font-size:12px;color:var(--ink-mute);font-family:"JetBrains Mono",monospace;
+    letter-spacing:0.06em}
+
+  .map-frame{background:var(--paper);border-radius:24px;padding:28px;border:1px solid var(--rule)}
+  .map-svg{width:100%;height:auto;display:block}
+  .map-region{cursor:pointer;transition:opacity .15s ease,transform .15s ease;transform-origin:center}
+  .map-region:hover{opacity:0.85}
+  .map-region.active{filter:brightness(0.95)}
+  .map-label{font-family:"Geist",sans-serif;font-size:11px;font-weight:600;
+    fill:var(--pine-2);pointer-events:none;letter-spacing:0.02em}
+  .map-pin{fill:var(--pine);stroke:var(--cream);stroke-width:1.5}
+  .map-frame-cap{display:flex;justify-content:space-between;align-items:center;
+    margin-top:18px;padding-top:14px;border-top:1px solid var(--rule);
+    font-size:11px;color:var(--ink-mute);font-family:"JetBrains Mono",monospace;
+    letter-spacing:0.08em;text-transform:uppercase}
+
+  /* ============ BEST SELLERS / MOST LOVED ============ */
+  .loved{padding:96px 0}
+  .loved-row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .loved-card{position:relative}
+  .loved-rank{position:absolute;left:-6px;top:-10px;font-family:"Fraunces",Georgia,serif;
+    font-style:italic;font-size:62px;color:var(--pine);line-height:1;font-weight:340;
+    z-index:2;text-shadow:2px 2px 0 var(--paper),-2px 2px 0 var(--paper),
+    2px -2px 0 var(--paper),-2px -2px 0 var(--paper)}
+
+  /* ============ GIFT GUIDE ============ */
+  .gift-section{padding:96px 0;background:var(--cream-2)}
+  .gift-row{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .gift-card{background:var(--paper);border-radius:18px;overflow:hidden;display:flex;
+    flex-direction:column;border:1px solid rgba(0,0,0,.04);transition:transform .2s ease}
+  .gift-card:hover{transform:translateY(-3px)}
+  .gift-img{aspect-ratio:5/4;display:grid;place-items:center;padding:24px;position:relative}
+  .gift-img.a{background:var(--apricot)}
+  .gift-img.b{background:var(--sky)}
+  .gift-img.c{background:var(--moss)}
+  .gift-img .center{font-family:"Geist",sans-serif;font-size:13px;font-weight:500;
+    color:rgba(0,0,0,.55);text-align:center;background:rgba(255,255,255,.5);padding:10px 16px;
+    border-radius:10px;border:1px dashed rgba(0,0,0,.25);letter-spacing:0.02em}
+  .gift-img .tag{position:absolute;left:18px;top:18px;background:var(--paper);
+    font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;
+    padding:6px 10px;border-radius:999px;color:var(--ink);font-weight:500}
+  .gift-body{padding:22px}
+  .gift-body .kicker{font-size:11px;color:var(--ink-mute);letter-spacing:0.12em;
+    text-transform:uppercase;font-family:"JetBrains Mono",monospace;font-weight:500;margin-bottom:8px}
+  .gift-body h3{font-size:20px;line-height:1.25;color:var(--ink);margin:0 0 8px;font-weight:600;letter-spacing:-0.018em}
+  .gift-body h3 em{font-family:"Fraunces",Georgia,serif;font-style:italic;color:var(--pine);font-weight:380;letter-spacing:-0.012em}
+  .gift-body p{font-size:14px;color:var(--ink-soft);line-height:1.5;margin:0 0 14px}
+  .gift-body .read{font-size:12.5px;font-weight:500;color:var(--pine);display:flex;
+    align-items:center;gap:6px}
+  .gift-body .read .arr{transition:transform .18s ease}
+  .gift-card:hover .read .arr{transform:translateX(4px)}
+
+  /* ============ EMAIL ============ */
+  .email-strip{padding:90px 0;background:var(--accent);color:var(--pine-2)}
+  .email-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+  .email-strip h2{font-size:clamp(36px,4.8vw,60px);line-height:1.0;color:var(--pine-2);
+    margin:0 0 14px;font-weight:600;letter-spacing:-0.028em}
+  .email-strip h2 em{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:380;letter-spacing:-0.018em}
+  .email-strip p{font-size:16px;color:#3a2e0e;max-width:380px;margin:0;line-height:1.55}
+  .email-form{display:flex;background:var(--paper);border-radius:999px;padding:6px;
+    border:1px solid rgba(0,0,0,.08);max-width:480px}
+  .email-form input{flex:1;border:0;outline:0;background:transparent;
+    font:inherit;font-size:15px;padding:14px 18px;color:var(--ink)}
+  .email-form button{background:var(--pine);color:var(--cream);border-radius:999px;
+    padding:12px 22px;font-size:14px;font-weight:500}
+  .email-foot{margin-top:14px;font-size:12px;color:#3a2e0e;display:flex;gap:18px}
+  .email-foot span::before{content:"✓ ";color:var(--pine-2)}
+
+  /* ============ MERCHANT CTA (anchor block) ============ */
+  .merchant-cta{background:var(--pine-2);color:var(--cream);padding:120px 0;position:relative;
+    overflow:hidden}
+  .merchant-cta::before{content:"";position:absolute;right:-100px;top:-100px;width:400px;height:400px;
+    border-radius:50%;background:radial-gradient(circle,rgba(244,217,106,.18),transparent 70%);
+    pointer-events:none}
+  .merchant-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:end;position:relative}
+  .merchant-cta .eyebrow{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.14em;
+    text-transform:uppercase;color:var(--accent);margin-bottom:20px;display:flex;align-items:center;gap:10px}
+  .merchant-cta .eyebrow::before{content:"";width:24px;height:1px;background:var(--accent);display:inline-block}
+  .merchant-cta h2{font-size:clamp(42px,5.6vw,80px);line-height:0.98;margin:0 0 18px;
+    font-weight:700;letter-spacing:-0.03em;color:var(--cream)}
+  .merchant-cta h2 em{font-family:"Fraunces",Georgia,serif;font-style:italic;color:var(--accent);font-weight:380;letter-spacing:-0.018em}
+  .merchant-cta p{font-size:17px;color:#dcd3bf;line-height:1.55;max-width:520px;margin:0 0 24px}
+  .merchant-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .btn-cream{display:inline-flex;align-items:center;gap:10px;background:var(--accent);
+    color:var(--pine-2);padding:16px 24px;border-radius:999px;font-size:14px;font-weight:500;
+    transition:transform .18s ease}
+  .btn-cream:hover{transform:translateY(-1px)}
+  .btn-outline{display:inline-flex;align-items:center;gap:8px;color:var(--cream);font-size:14px;
+    border-bottom:1.5px solid rgba(244,239,230,.4);padding-bottom:3px}
+  .merchant-side{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:22px;
+    line-height:1.4;color:var(--accent);max-width:340px;font-weight:380;border-left:2px solid var(--accent);
+    padding-left:24px}
+  .merchant-side .em{font-style:normal;font-family:"JetBrains Mono",monospace;font-size:11px;
+    letter-spacing:0.14em;text-transform:uppercase;color:#dcd3bf;display:block;margin-bottom:14px;
+    font-weight:500}
+
+  /* ============ FOOTER ============ */
+  footer{background:var(--ink);color:var(--cream);padding:64px 0 28px}
+  .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:32px;margin-bottom:48px}
+  .foot-brand{font-family:"Geist",sans-serif;font-size:24px;line-height:1;
+    margin:0 0 12px;color:var(--accent);font-weight:600;letter-spacing:-0.022em}
+  .foot-tag{font-size:13.5px;color:#a09a8d;max-width:280px;line-height:1.55}
+  .foot-col h6{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#a09a8d;
+    margin:0 0 14px;font-family:"JetBrains Mono",monospace;font-weight:500}
+  .foot-col ul{list-style:none;margin:0;padding:0}
+  .foot-col li{padding:5px 0;font-size:14px;color:#cfc8b9}
+  .foot-col a:hover{color:var(--accent)}
+  .foot-bottom{padding-top:22px;border-top:1px solid #3a3530;display:flex;
+    justify-content:space-between;font-size:12px;color:#7d7669;flex-wrap:wrap;gap:14px}
+  .foot-bottom .marks{display:flex;gap:24px;font-family:"JetBrains Mono",monospace;
+    letter-spacing:0.12em;text-transform:uppercase;font-size:11px}
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 1100px){
+    .breweries-grid,.product-grid,.loved-row{grid-template-columns:repeat(3,1fr)}
+    .cat-grid{grid-template-columns:repeat(3,1fr)}
+    .gift-row{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width: 800px){
+    .nav-links{display:none}
+    .nav-search{display:none}
+    .hero-grid,.editorial-grid,.region-grid,.email-grid,.merchant-grid{grid-template-columns:1fr;gap:32px}
+    .breweries-grid,.product-grid,.product-grid.dense3,.loved-row{grid-template-columns:repeat(2,1fr)}
+    .cat-grid{grid-template-columns:repeat(2,1fr)}
+    .gift-row{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:repeat(2,1fr)}
+    .hero-stats{flex-wrap:wrap;gap:24px}
+    section,.editorial,.region-section,.gift-section,.email-strip,.merchant-cta{padding:56px 0}
+    .sec-head{flex-direction:column;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ ANNOUNCEMENT BAR ============ -->
+<div class="annc"><strong>New ✦</strong> 12 breweries added this week — including Fremont, Aslan, and Holy Mountain</div>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#" class="brand">
+      <span class="brand-mark">N</span>
+      <span>Northbound</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#shop">Shop</a>
+      <a href="#breweries">Breweries</a>
+      <a href="#collections">Collections</a>
+      <a href="#regions">Regions</a>
+      <a href="#gifts">Gift Guides</a>
+    </nav>
+    <div class="nav-right">
+      <div class="nav-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+        <input placeholder="Search breweries, hoodies, hats…" />
+      </div>
+      <a href="merchants.html" class="nav-mini">For breweries →</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" data-screen-label="01 Hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="hero-eyebrow"><span class="dot"></span> Washington · 200+ independent breweries</span>
+        <h1>Wear what you <span class="swipe">love.</span> <em>From the corners of Washington.</em></h1>
+        <p class="hero-sub">Discover tees, hoodies, hats, and gifts from the state's best independent breweries — curated in one place, shipped from theirs.</p>
+        <div class="hero-actions">
+          <a href="#breweries" class="btn-primary">Shop breweries →</a>
+          <a href="#gifts" class="btn-secondary">Browse gift guides</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat"><span class="n">204</span><span class="l">breweries on the platform</span></div>
+          <div class="hero-stat"><span class="n">1,800+</span><span class="l">products curated</span></div>
+          <div class="hero-stat"><span class="n">39</span><span class="l">cities, mountain to coast</span></div>
+        </div>
+      </div>
+
+      <div class="hero-photo" aria-hidden="true">
+        <span class="cap">Hero photo</span>
+        <span class="center">[ wide cinematic shot — folded heavyweight tees<br/>at a brewery taproom counter, warm afternoon light ]</span>
+        <div class="stamp">Made in<br/>Washington</div>
+        <div class="float f1"><span class="dot"></span><strong>Aslan Brewing</strong> · Heritage Tee · $34</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Fremont Brewing</span>
+    <span>Aslan</span>
+    <span>Holy Mountain</span>
+    <span>Reuben's Brews</span>
+    <span>Stoup</span>
+    <span>Bale Breaker</span>
+    <span>Cloudburst</span>
+    <span>Georgetown</span>
+    <span>Black Raven</span>
+    <span>Chuckanut</span>
+    <span>Boundary Bay</span>
+    <span>Hellbent</span>
+    <span>Fremont Brewing</span>
+    <span>Aslan</span>
+    <span>Holy Mountain</span>
+    <span>Reuben's Brews</span>
+    <span>Stoup</span>
+    <span>Bale Breaker</span>
+    <span>Cloudburst</span>
+    <span>Georgetown</span>
+  </div>
+</div>
+
+<!-- ============ FEATURED BREWERIES ============ -->
+<section id="breweries" data-screen-label="02 Featured Breweries">
+  <div class="container">
+    <div class="sec-head">
+      <div class="left">
+        <span class="sec-num">N° 01 · Featured</span>
+        <h2>Breweries we're <em>watching</em></h2>
+        <p class="sub">A rotating shortlist of taprooms with exceptional merch — chosen for their craft, design, and the kind of fans who keep coming back.</p>
+      </div>
+      <a href="#" class="more">All 204 breweries <span>→</span></a>
+    </div>
+
+    <div class="breweries-grid">
+      <a href="#" class="brew-card c1">
+        <div class="brew-logo">Fremont<br/>Brewing</div>
+        <div class="brew-meta">
+          <span class="city">Seattle · Ballard</span>
+          <h4>Fremont Brewing</h4>
+          <div class="brew-tags"><span>Tees</span><span>Hoodies</span><span>Glassware</span></div>
+        </div>
+        <div class="brew-foot"><span>Shop merch</span><span class="arr">→</span></div>
+      </a>
+      <a href="#" class="brew-card c2">
+        <div class="brew-logo">Aslan<br/>Brewing</div>
+        <div class="brew-meta">
+          <span class="city">Bellingham</span>
+          <h4>Aslan Brewing Co.</h4>
+          <div class="brew-tags"><span>Tees</span><span>Caps</span><span>Stickers</span></div>
+        </div>
+        <div class="brew-foot"><span>Shop merch</span><span class="arr">→</span></div>
+      </a>
+      <a href="#" class="brew-card c3">
+        <div class="brew-logo">Holy<br/>Mountain</div>
+        <div class="brew-meta">
+          <span class="city">Seattle · Interbay</span>
+          <h4>Holy Mountain Brewing</h4>
+          <div class="brew-tags"><span>Tees</span><span>Hoodies</span><span>Glassware</span></div>
+        </div>
+        <div class="brew-foot"><span>Shop merch</span><span class="arr">→</span></div>
+      </a>
+      <a href="#" class="brew-card c4">
+        <div class="brew-logo">Reuben's<br/>Brews</div>
+        <div class="brew-meta">
+          <span class="city">Seattle · Ballard</span>
+          <h4>Reuben's Brews</h4>
+          <div class="brew-tags"><span>Tees</span><span>Caps</span><span>Hoodies</span></div>
+        </div>
+        <div class="brew-foot"><span>Shop merch</span><span class="arr">→</span></div>
+      </a>
+      <a href="#" class="brew-card c5">
+        <div class="brew-logo">Bale<br/>Breaker</div>
+        <div class="brew-meta">
+          <span class="city">Yakima</span>
+          <h4>Bale Breaker Brewing</h4>
+          <div class="brew-tags"><span>Tees</span><span>Hats</span><span>Gifts</span></div>
+        </div>
+        <div class="brew-foot"><span>Shop merch</span><span class="arr">→</span></div>
+      </a>
+      <a href="#" class="brew-card c6">
+        <div class="brew-logo">Cloudburst<br/>Brewing</div>
+        <div class="brew-meta">
+          <span class="city">Seattle · Belltown</span>
+          <h4>Cloudburst Brewing</h4>
+          <div class="brew-tags"><span>Tees</span><span>Stickers</span><span>Glassware</span></div>
+        </div>
+        <div class="brew-foot"><span>Shop merch</span><span class="arr">→</span></div>
+      </a>
+      <a href="#" class="brew-card c2">
+        <div class="brew-logo">Stoup<br/>Brewing</div>
+        <div class="brew-meta">
+          <span class="city">Seattle · Ballard</span>
+          <h4>Stoup Brewing</h4>
+          <div class="brew-tags"><span>Tees</span><span>Hoodies</span><span>Caps</span></div>
+        </div>
+        <div class="brew-foot"><span>Shop merch</span><span class="arr">→</span></div>
+      </a>
+      <a href="#" class="brew-card c3">
+        <div class="brew-logo">Boundary<br/>Bay</div>
+        <div class="brew-meta">
+          <span class="city">Bellingham</span>
+          <h4>Boundary Bay Brewery</h4>
+          <div class="brew-tags"><span>Tees</span><span>Hoodies</span><span>Glassware</span></div>
+        </div>
+        <div class="brew-foot"><span>Shop merch</span><span class="arr">→</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEW MERCH ADDED ============ -->
+<section id="shop" style="padding-top:0" data-screen-label="03 New Merch">
+  <div class="container">
+    <div class="sec-head">
+      <div class="left">
+        <span class="sec-num">N° 02 · Just in</span>
+        <h2>Fresh off the <em>press</em></h2>
+        <p class="sub">New drops added this week, hand-picked from breweries across the state.</p>
+      </div>
+      <a href="#" class="more">View all new arrivals <span>→</span></a>
+    </div>
+
+    <div class="product-grid" id="productGrid">
+      <a href="#" class="prod-card">
+        <div class="prod-img peach">
+          <span class="ph-cap">P-001 · TEE</span>
+          <span class="ph-center">heritage logo tee<br/>· garment dyed sand</span>
+          <span class="badge new">New</span>
+        </div>
+        <div class="prod-meta">
+          <span class="prod-brewery">Fremont Brewing</span>
+          <span class="prod-title">Heritage Logo Tee</span>
+          <div class="prod-foot"><span class="prod-price">$34</span><span class="prod-cta">Shop <span class="arr">→</span></span></div>
+        </div>
+        <div class="shop-at"><span>Shop at <em>Fremont</em> →</span><span>$34</span></div>
+      </a>
+      <a href="#" class="prod-card">
+        <div class="prod-img cream">
+          <span class="ph-cap">P-002 · HOODIE</span>
+          <span class="ph-center">limited run hoodie<br/>· pigment dyed pine</span>
+          <span class="badge new">New</span>
+        </div>
+        <div class="prod-meta">
+          <span class="prod-brewery">Aslan Brewing</span>
+          <span class="prod-title">Limited Pullover Hoodie</span>
+          <div class="prod-foot"><span class="prod-price">$58</span><span class="prod-cta">Shop <span class="arr">→</span></span></div>
+        </div>
+        <div class="shop-at"><span>Shop at <em>Aslan</em> →</span><span>$58</span></div>
+      </a>
+      <a href="#" class="prod-card">
+        <div class="prod-img sky">
+          <span class="ph-cap">P-003 · CAP</span>
+          <span class="ph-center">5-panel cap<br/>· unstructured · navy</span>
+        </div>
+        <div class="prod-meta">
+          <span class="prod-brewery">Holy Mountain</span>
+          <span class="prod-title">Unstructured 5-Panel Cap</span>
+          <div class="prod-foot"><span class="prod-price">$32</span><span class="prod-cta">Shop <span class="arr">→</span></span></div>
+        </div>
+        <div class="shop-at"><span>Shop at <em>Holy Mountain</em> →</span><span>$32</span></div>
+      </a>
+      <a href="#" class="prod-card">
+        <div class="prod-img butter">
+          <span class="ph-cap">P-004 · GLASS</span>
+          <span class="ph-center">willi becher pint<br/>· laser-etched logo</span>
+          <span class="badge new">New</span>
+        </div>
+        <div class="prod-meta">
+          <span class="prod-brewery">Reuben's Brews</span>
+          <span class="prod-title">Etched Willi Becher Glass</span>
+          <div class="prod-foot"><span class="prod-price">$14</span><span class="prod-cta">Shop <span class="arr">→</span></span></div>
+        </div>
+        <div class="shop-at"><span>Shop at <em>Reuben's</em> →</span><span>$14</span></div>
+      </a>
+      <a href="#" class="prod-card">
+        <div class="prod-img moss">
+          <span class="ph-cap">P-005 · TEE</span>
+          <span class="ph-center">orchard tee<br/>· cotton, washed green</span>
+        </div>
+        <div class="prod-meta">
+          <span class="prod-brewery">Bale Breaker</span>
+          <span class="prod-title">Orchard Pocket Tee</span>
+          <div class="prod-foot"><span class="prod-price">$36</span><span class="prod-cta">Shop <span class="arr">→</span></span></div>
+        </div>
+        <div class="shop-at"><span>Shop at <em>Bale Breaker</em> →</span><span>$36</span></div>
+      </a>
+      <a href="#" class="prod-card">
+        <div class="prod-img rust">
+          <span class="ph-cap">P-006 · STICKER</span>
+          <span class="ph-center">die-cut sticker pack<br/>· 5 pieces</span>
+        </div>
+        <div class="prod-meta">
+          <span class="prod-brewery">Cloudburst</span>
+          <span class="prod-title">Cloudburst Sticker Pack</span>
+          <div class="prod-foot"><span class="prod-price">$8</span><span class="prod-cta">Shop <span class="arr">→</span></span></div>
+        </div>
+        <div class="shop-at"><span>Shop at <em>Cloudburst</em> →</span><span>$8</span></div>
+      </a>
+      <a href="#" class="prod-card">
+        <div class="prod-img pine">
+          <span class="ph-cap">P-007 · CREW</span>
+          <span class="ph-center">heavyweight crewneck<br/>· cream &amp; gold</span>
+          <span class="badge new">New</span>
+        </div>
+        <div class="prod-meta">
+          <span class="prod-brewery">Stoup Brewing</span>
+          <span class="prod-title">Heavyweight Crewneck</span>
+          <div class="prod-foot"><span class="prod-price">$62</span><span class="prod-cta">Shop <span class="arr">→</span></span></div>
+        </div>
+        <div class="shop-at"><span>Shop at <em>Stoup</em> →</span><span>$62</span></div>
+      </a>
+      <a href="#" class="prod-card">
+        <div class="prod-img cream">
+          <span class="ph-cap">P-008 · MUG</span>
+          <span class="ph-center">enamel camp mug<br/>· 12oz · navy speckle</span>
+        </div>
+        <div class="prod-meta">
+          <span class="prod-brewery">Boundary Bay</span>
+          <span class="prod-title">Enamel Camp Mug</span>
+          <div class="prod-foot"><span class="prod-price">$22</span><span class="prod-cta">Shop <span class="arr">→</span></span></div>
+        </div>
+        <div class="shop-at"><span>Shop at <em>Boundary Bay</em> →</span><span>$22</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATEGORIES ============ -->
+<section id="collections" data-screen-label="04 Categories">
+  <div class="container">
+    <div class="sec-head">
+      <div class="left">
+        <span class="sec-num">N° 03 · Browse</span>
+        <h2>Shop by <em>category</em></h2>
+        <p class="sub">From garment-dyed tees to laser-etched glassware, find what you're after across the catalog.</p>
+      </div>
+      <a href="#" class="more">All collections <span>→</span></a>
+    </div>
+
+    <div class="cat-grid">
+      <a href="#" class="cat-card c-tee">
+        <span class="cat-pic">[ folded tees ]</span>
+        <div><div class="cat-name">Tees</div><div class="cat-count">412 styles</div></div>
+      </a>
+      <a href="#" class="cat-card c-hood">
+        <span class="cat-pic">[ stacked hoodies ]</span>
+        <div><div class="cat-name">Hoodies</div><div class="cat-count">196 styles</div></div>
+      </a>
+      <a href="#" class="cat-card c-hat">
+        <span class="cat-pic">[ caps &amp; beanies ]</span>
+        <div><div class="cat-name">Hats</div><div class="cat-count">238 styles</div></div>
+      </a>
+      <a href="#" class="cat-card c-glass">
+        <span class="cat-pic">[ pints &amp; glassware ]</span>
+        <div><div class="cat-name">Glassware</div><div class="cat-count">154 styles</div></div>
+      </a>
+      <a href="#" class="cat-card c-stick">
+        <span class="cat-pic">[ sticker packs ]</span>
+        <div><div class="cat-name">Stickers</div><div class="cat-count">320 styles</div></div>
+      </a>
+      <a href="#" class="cat-card c-gift">
+        <span class="cat-pic">[ gift sets ]</span>
+        <div><div class="cat-name">Gifts</div><div class="cat-count">88 sets</div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EDITORIAL FEATURE ============ -->
+<section class="editorial" data-screen-label="05 Editorial Feature">
+  <div class="container">
+    <div class="editorial-grid">
+      <div class="editorial-photo">
+        <span class="cap">Brewery Spotlight · Issue 04</span>
+        <span class="center">[ portrait — brewer holding a glass of hazy IPA<br/>on the loading dock at golden hour ]</span>
+        <div class="stamp">Issue<br/>N° 04</div>
+      </div>
+      <div>
+        <span class="eyebrow">Brewery spotlight · N° 04</span>
+        <h2>Twenty-five years<br/>in the <em>cascades.</em></h2>
+        <p class="deck">How Bale Breaker turned a third-generation hop farm into one of Washington's most-loved beer brands — and the merch that travels back to it.</p>
+        <p>From Yakima Valley to taprooms across the state, the family-run operation has built a quiet empire of soft-washed tees, embroidered caps, and seasonal drops that sell out in days. We spent a weekend in the orchards.</p>
+        <a href="#" class="editorial-cta">Read the story →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SHOP BY REGION (MAP) ============ -->
+<section id="regions" class="region-section" data-screen-label="06 Regions">
+  <div class="container">
+    <div class="region-grid">
+      <div class="region-copy">
+        <span class="sec-num" style="color:var(--ink-soft)">N° 04 · Geography</span>
+        <h2>From the islands<br/>to the <em>orchards.</em></h2>
+        <p>Every region of Washington has its own beer culture and its own merch story. Pick a corner of the state and start there.</p>
+
+        <div class="region-list" id="regionList">
+          <div class="region-item" data-region="seattle"><div class="left"><span class="swatch" style="background:var(--apricot)"></span><span class="name">Seattle &amp; Eastside</span></div><span class="count">82 breweries</span></div>
+          <div class="region-item" data-region="bellingham"><div class="left"><span class="swatch" style="background:var(--moss)"></span><span class="name">Bellingham &amp; the North</span></div><span class="count">24 breweries</span></div>
+          <div class="region-item" data-region="olympic"><div class="left"><span class="swatch" style="background:var(--sky)"></span><span class="name">Olympic Peninsula</span></div><span class="count">18 breweries</span></div>
+          <div class="region-item" data-region="south-sound"><div class="left"><span class="swatch" style="background:var(--butter)"></span><span class="name">South Sound &amp; Olympia</span></div><span class="count">31 breweries</span></div>
+          <div class="region-item" data-region="yakima"><div class="left"><span class="swatch" style="background:var(--rust)"></span><span class="name">Yakima &amp; Tri-Cities</span></div><span class="count">19 breweries</span></div>
+          <div class="region-item" data-region="spokane"><div class="left"><span class="swatch" style="background:var(--pine)"></span><span class="name">Spokane &amp; the East</span></div><span class="count">30 breweries</span></div>
+        </div>
+      </div>
+
+      <div class="map-frame">
+        <svg viewBox="0 0 600 380" class="map-svg" aria-label="Washington state regions map">
+          <!-- water bg -->
+          <rect x="0" y="0" width="600" height="380" fill="#f5e9cf" />
+          <!-- coastal/sound water tint -->
+          <path d="M30 90 Q 50 120 60 180 Q 70 230 90 270 L 100 290 L 80 320 L 30 320 Z" fill="#e0d6bd" />
+
+          <!-- region: Olympic Peninsula -->
+          <path class="map-region r-olympic" data-region="olympic"
+            d="M40 100 L 130 90 L 170 130 L 150 200 L 180 250 L 140 270 L 90 280 L 60 240 L 40 180 Z"
+            fill="#bcd6df" stroke="#fbf3e3" stroke-width="2" />
+
+          <!-- region: Bellingham & the North -->
+          <path class="map-region r-bellingham" data-region="bellingham"
+            d="M130 90 L 280 75 L 295 130 L 250 150 L 200 145 L 170 130 Z"
+            fill="#aebd9d" stroke="#fbf3e3" stroke-width="2" />
+
+          <!-- region: Seattle & Eastside -->
+          <path class="map-region r-seattle" data-region="seattle"
+            d="M170 130 L 200 145 L 250 150 L 295 130 L 320 200 L 270 230 L 220 220 L 180 250 L 150 200 Z"
+            fill="#f5c989" stroke="#fbf3e3" stroke-width="2" />
+
+          <!-- region: South Sound -->
+          <path class="map-region r-south" data-region="south-sound"
+            d="M180 250 L 220 220 L 270 230 L 290 280 L 250 310 L 210 305 L 180 290 L 140 270 Z"
+            fill="#f4d96a" stroke="#fbf3e3" stroke-width="2" />
+
+          <!-- region: Yakima & Tri-Cities -->
+          <path class="map-region r-yakima" data-region="yakima"
+            d="M270 230 L 320 200 L 420 220 L 440 280 L 380 320 L 310 320 L 290 280 Z"
+            fill="#c97a4a" stroke="#fbf3e3" stroke-width="2" />
+
+          <!-- region: Spokane & the East -->
+          <path class="map-region r-spokane" data-region="spokane"
+            d="M295 130 L 560 105 L 570 220 L 540 290 L 440 280 L 420 220 L 320 200 Z"
+            fill="#2a5b3e" stroke="#fbf3e3" stroke-width="2" />
+
+          <!-- pins -->
+          <circle class="map-pin" cx="245" cy="195" r="4.5"/>
+          <circle class="map-pin" cx="215" cy="115" r="4.5"/>
+          <circle class="map-pin" cx="105" cy="200" r="4.5"/>
+          <circle class="map-pin" cx="220" cy="270" r="4.5"/>
+          <circle class="map-pin" cx="375" cy="265" r="4.5"/>
+          <circle class="map-pin" cx="510" cy="180" r="4.5"/>
+
+          <!-- labels -->
+          <text class="map-label" x="98" y="195" text-anchor="middle">Olympic</text>
+          <text class="map-label" x="222" y="113" text-anchor="middle">Bellingham</text>
+          <text class="map-label" x="252" y="195" text-anchor="middle" fill="#5a4316">Seattle</text>
+          <text class="map-label" x="222" y="275" text-anchor="middle" fill="#5a4316">Olympia</text>
+          <text class="map-label" x="375" y="270" text-anchor="middle" fill="#fbf3e3">Yakima</text>
+          <text class="map-label" x="510" y="184" text-anchor="middle" fill="#fbf3e3">Spokane</text>
+        </svg>
+        <div class="map-frame-cap">
+          <span>Fig. N° 04 · Washington State</span>
+          <span>204 breweries · 6 regions</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MOST LOVED ============ -->
+<section class="loved" data-screen-label="07 Most Loved">
+  <div class="container">
+    <div class="sec-head">
+      <div class="left">
+        <span class="sec-num">N° 05 · Most loved</span>
+        <h2>The pieces people<br/><em>can't stop wearing.</em></h2>
+        <p class="sub">Most-clicked merchandise across the platform this season.</p>
+      </div>
+      <a href="#" class="more">See the top 50 <span>→</span></a>
+    </div>
+
+    <div class="loved-row">
+      <a href="#" class="prod-card loved-card">
+        <span class="loved-rank">01</span>
+        <div class="prod-img moss">
+          <span class="ph-cap">M-001 · TEE</span>
+          <span class="ph-center">summer ale tee<br/>· cotton, sun-faded</span>
+          <span class="badge">Top pick</span>
+        </div>
+        <div class="prod-meta">
+          <span class="prod-brewery">Fremont Brewing</span>
+          <span class="prod-title">Summer Ale Tee</span>
+          <div class="prod-foot"><span class="prod-price">$32</span><span class="prod-cta">Shop <span class="arr">→</span></span></div>
+        </div>
+        <div class="shop-at"><span>Shop at <em>Fremont</em> →</span><span>$32</span></div>
+      </a>
+      <a href="#" class="prod-card loved-card">
+        <span class="loved-rank">02</span>
+        <div class="prod-img butter">
+          <span class="ph-cap">M-002 · CAP</span>
+          <span class="ph-center">embroidered cap<br/>· cream + green</span>
+        </div>
+        <div class="prod-meta">
+          <span class="prod-brewery">Holy Mountain</span>
+          <span class="prod-title">Embroidered Logo Cap</span>
+          <div class="prod-foot"><span class="prod-price">$28</span><span class="prod-cta">Shop <span class="arr">→</span></span></div>
+        </div>
+        <div class="shop-at"><span>Shop at <em>Holy Mountain</em> →</span><span>$28</span></div>
+      </a>
+      <a href="#" class="prod-card loved-card">
+        <span class="loved-rank">03</span>
+        <div class="prod-img peach">
+          <span class="ph-cap">M-003 · HOODIE</span>
+          <span class="ph-center">heavy hoodie<br/>· faded brick red</span>
+        </div>
+        <div class="prod-meta">
+          <span class="prod-brewery">Cloudburst</span>
+          <span class="prod-title">Faded Heavyweight Hoodie</span>
+          <div class="prod-foot"><span class="prod-price">$64</span><span class="prod-cta">Shop <span class="arr">→</span></span></div>
+        </div>
+        <div class="shop-at"><span>Shop at <em>Cloudburst</em> →</span><span>$64</span></div>
+      </a>
+      <a href="#" class="prod-card loved-card">
+        <span class="loved-rank">04</span>
+        <div class="prod-img sky">
+          <span class="ph-cap">M-004 · GLASS</span>
+          <span class="ph-center">tulip glass<br/>· etched logo · 14oz</span>
+        </div>
+        <div class="prod-meta">
+          <span class="prod-brewery">Aslan Brewing</span>
+          <span class="prod-title">Etched Tulip Glass</span>
+          <div class="prod-foot"><span class="prod-price">$16</span><span class="prod-cta">Shop <span class="arr">→</span></span></div>
+        </div>
+        <div class="shop-at"><span>Shop at <em>Aslan</em> →</span><span>$16</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GIFT GUIDES ============ -->
+<section id="gifts" class="gift-section" data-screen-label="08 Gift Guides">
+  <div class="container">
+    <div class="sec-head" style="border-color:rgba(0,0,0,.08)">
+      <div class="left">
+        <span class="sec-num">N° 06 · Editorial</span>
+        <h2>Gift guides for the<br/><em>beer-loving in your life.</em></h2>
+        <p class="sub">Curated lists, written with care, updated each season.</p>
+      </div>
+      <a href="#" class="more">All guides <span>→</span></a>
+    </div>
+
+    <div class="gift-row">
+      <a href="#" class="gift-card">
+        <div class="gift-img a">
+          <span class="tag">Holiday · '26</span>
+          <span class="center">[ flat-lay — 6 wrapped<br/>brewery gift packages ]</span>
+        </div>
+        <div class="gift-body">
+          <span class="kicker">Guide N° 12 · 8 min read</span>
+          <h3>The 12 best <em>brewery gifts</em> in Washington</h3>
+          <p>Hand-picked for the beer fan who's already received every IPA gift basket in existence. Real gifts, real breweries.</p>
+          <span class="read">Read the guide <span class="arr">→</span></span>
+        </div>
+      </a>
+      <a href="#" class="gift-card">
+        <div class="gift-img b">
+          <span class="tag">Caps · 12 picks</span>
+          <span class="center">[ flat-lay —<br/>row of 12 caps in a line ]</span>
+        </div>
+        <div class="gift-body">
+          <span class="kicker">Guide N° 09 · 5 min read</span>
+          <h3>12 best <em>brewery hats</em> for fall</h3>
+          <p>From unstructured 5-panels to embroidered dad caps — the ones that look better the more you wear them.</p>
+          <span class="read">Read the guide <span class="arr">→</span></span>
+        </div>
+      </a>
+      <a href="#" class="gift-card">
+        <div class="gift-img c">
+          <span class="tag">Road Trip · I-5</span>
+          <span class="center">[ landscape — overhead shot of car<br/>on highway with merch in passenger seat ]</span>
+        </div>
+        <div class="gift-body">
+          <span class="kicker">Guide N° 07 · 12 min read</span>
+          <h3>Road trip merch guide: <em>I-5 Corridor</em></h3>
+          <p>The breweries — and the merch — worth pulling off the highway for, from Bellingham down to Vancouver.</p>
+          <span class="read">Read the guide <span class="arr">→</span></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EMAIL ============ -->
+<section class="email-strip" data-screen-label="09 Email">
+  <div class="container">
+    <div class="email-grid">
+      <div>
+        <h2>New drops, every<br/><em>Friday morning.</em></h2>
+        <p>One email a week. New products, featured breweries, and the occasional gift guide. No spam — and easy to leave whenever.</p>
+      </div>
+      <div>
+        <form class="email-form" onsubmit="event.preventDefault();this.querySelector('button').textContent='Subscribed ✓'">
+          <input type="email" placeholder="your@email.com" required />
+          <button type="submit">Subscribe →</button>
+        </form>
+        <div class="email-foot">
+          <span>One email a week</span>
+          <span>No spam, ever</span>
+          <span>Easy unsubscribe</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MERCHANT CTA ============ -->
+<section class="merchant-cta" id="for-businesses" data-screen-label="10 Merchant CTA">
+  <div class="container">
+    <div class="merchant-grid">
+      <div>
+        <span class="eyebrow">For breweries · Apply to list</span>
+        <h2>Own a brewery?<br/><em>Let's get you on here.</em></h2>
+        <p>We launch premium online merch stores for independent breweries — zero inventory, fully managed, monthly payouts. Free 48-hour preview, no commitment.</p>
+        <div class="merchant-actions">
+          <a href="merchants.html" class="btn-cream">Learn about the program →</a>
+          <a href="#" class="btn-outline">Already listed? Claim your page</a>
+        </div>
+      </div>
+      <div class="merchant-side">
+        <span class="em">Rule of thumb</span>
+        If your customers wear your stickers now, they'll happily wear your merch.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer data-screen-label="11 Footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h3 class="foot-brand">Northbound.</h3>
+        <p class="foot-tag">A discovery marketplace for local brand identity products. Built in Seattle, shipping nationwide.</p>
+      </div>
+      <div class="foot-col">
+        <h6>Shop</h6>
+        <ul>
+          <li><a href="#">All breweries</a></li>
+          <li><a href="#">All categories</a></li>
+          <li><a href="#">New arrivals</a></li>
+          <li><a href="#">Most loved</a></li>
+          <li><a href="#">Gift guides</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h6>Regions</h6>
+        <ul>
+          <li><a href="#">Seattle &amp; Eastside</a></li>
+          <li><a href="#">Bellingham &amp; North</a></li>
+          <li><a href="#">Olympic Peninsula</a></li>
+          <li><a href="#">Yakima &amp; Tri-Cities</a></li>
+          <li><a href="#">Spokane &amp; the East</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h6>For breweries</h6>
+        <ul>
+          <li><a href="merchants.html">Merch program</a></li>
+          <li><a href="#">Claim your listing</a></li>
+          <li><a href="#">Contact us</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h6>About</h6>
+        <ul>
+          <li><a href="#">Our story</a></li>
+          <li><a href="#">Editorial</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Northbound Supply Co.</span>
+      <div class="marks">
+        <span>Made in Seattle</span>
+        <span>Pacific Northwest</span>
+        <span>Est. 2024</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- =========================================================
+     TWEAKS — accent color, grid density, hero variant
+     ========================================================= -->
+<div id="tweak-root"></div>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel">
+  const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+    "accent": "butter",
+    "gridDensity": "4-up",
+    "heroVariant": "split"
+  }/*EDITMODE-END*/;
+
+  const ACCENTS = {
+    butter:  { name: "Butter",  color: "#f4d96a" },
+    apricot: { name: "Apricot", color: "#f5c989" },
+    sky:     { name: "Sky",     color: "#bcd6df" },
+    rust:    { name: "Rust",    color: "#c97a4a" },
+  };
+
+  function App(){
+    const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+
+    React.useEffect(() => {
+      document.documentElement.style.setProperty('--accent', ACCENTS[t.accent].color);
+    }, [t.accent]);
+
+    React.useEffect(() => {
+      const grid = document.getElementById('productGrid');
+      if (!grid) return;
+      grid.classList.toggle('dense3', t.gridDensity === '3-up');
+    }, [t.gridDensity]);
+
+    React.useEffect(() => {
+      const photo = document.querySelector('.hero-photo');
+      const heroGrid = document.querySelector('.hero-grid');
+      if (!heroGrid || !photo) return;
+      if (t.heroVariant === 'centered'){
+        heroGrid.style.gridTemplateColumns = '1fr';
+        heroGrid.style.textAlign = 'center';
+        heroGrid.style.maxWidth = '900px';
+        heroGrid.style.margin = '0 auto';
+        photo.style.display = 'none';
+      } else {
+        heroGrid.style.gridTemplateColumns = '';
+        heroGrid.style.textAlign = '';
+        heroGrid.style.maxWidth = '';
+        heroGrid.style.margin = '';
+        photo.style.display = '';
+      }
+    }, [t.heroVariant]);
+
+    return (
+      <TweaksPanel title="Tweaks">
+        <TweakSection label="Theme" />
+        <TweakRadio
+          label="Accent color"
+          value={t.accent}
+          options={Object.keys(ACCENTS)}
+          renderOption={(k) => ACCENTS[k].name}
+          onChange={(v) => setTweak('accent', v)}
+        />
+        <TweakSection label="Layout" />
+        <TweakRadio
+          label="Product grid"
+          value={t.gridDensity}
+          options={['3-up', '4-up']}
+          onChange={(v) => setTweak('gridDensity', v)}
+        />
+        <TweakRadio
+          label="Hero"
+          value={t.heroVariant}
+          options={['split', 'centered']}
+          onChange={(v) => setTweak('heroVariant', v)}
+        />
+      </TweaksPanel>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('tweak-root')).render(<App />);
+</script>
+
+<!-- region map interaction -->
+<script>
+  document.querySelectorAll('.region-item').forEach(item => {
+    item.addEventListener('mouseenter', () => {
+      const r = item.dataset.region;
+      const path = document.querySelector('.map-region.r-' + r);
+      if (path) path.classList.add('active');
+    });
+    item.addEventListener('mouseleave', () => {
+      const r = item.dataset.region;
+      const path = document.querySelector('.map-region.r-' + r);
+      if (path) path.classList.remove('active');
+    });
+  });
+  document.querySelectorAll('.map-region').forEach(p => {
+    p.addEventListener('mouseenter', () => {
+      const r = p.dataset.region;
+      const item = document.querySelector('.region-item[data-region="'+r+'"]');
+      if (item) item.style.background = 'var(--cream)';
+    });
+    p.addEventListener('mouseleave', () => {
+      const r = p.dataset.region;
+      const item = document.querySelector('.region-item[data-region="'+r+'"]');
+      if (item) item.style.background = '';
+    });
+  });
+</script>
+
+</body>
+</html>
