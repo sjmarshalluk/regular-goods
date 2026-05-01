@@ -1,0 +1,46 @@
+---
+import Site from '../../layouts/Site.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { loadEstablishments, allProducts, productType, MERCH_TYPES } from '../../lib/data.js';
+
+export function getStaticPaths(){
+  return MERCH_TYPES.map(t => ({
+    params: { type: t.key },
+    props: { label: t.label, desc: t.desc, key: t.key },
+  }));
+}
+
+const { label, desc, key } = Astro.props;
+const all = allProducts(loadEstablishments());
+const items = key === 'all' ? all : all.filter(p => productType(p) === key);
+const sorted = items.sort((a, b) =>
+  (a.establishment.name || '').localeCompare(b.establishment.name || '')
+);
+const heroLabel = key === 'all' ? 'All merch' : label;
+---
+<Site
+  title={`${heroLabel} — Regular Goods`}
+  activeNav={`merch-${key}`}
+>
+  <section class="browse-hero browse-hero--centered" style="padding-bottom:24px">
+    <div class="container">
+      <h1>{heroLabel}</h1>
+      <p>{desc}</p>
+    </div>
+  </section>
+
+  <section class="browse-results">
+    <div class="container">
+      <div class="browse-meta" style="padding-bottom:24px">
+        {sorted.length} {sorted.length === 1 ? 'piece' : 'pieces'}
+      </div>
+      {sorted.length === 0 ? (
+        <div class="browse-empty">No {label.toLowerCase()} in the directory yet.</div>
+      ) : (
+        <div class="product-grid">
+          {sorted.map(p => <ProductCard p={p} />)}
+        </div>
+      )}
+    </div>
+  </section>
+</Site>

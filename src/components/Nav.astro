@@ -1,0 +1,104 @@
+---
+const { active = '' } = Astro.props;
+const brandItems = [
+  { href: '/brands/', label: 'All', desc: 'Every shop in the directory', key: 'brands' },
+  { href: '/breweries/', label: 'Breweries', desc: 'Cideries & distilleries', key: 'breweries' },
+  { href: '/coffee/', label: 'Coffee', desc: 'Roasters & cafes', key: 'coffee' },
+  { href: '/restaurants/', label: 'Restaurants', desc: 'Kitchens, oyster bars, burger spots', key: 'restaurants' },
+  { href: '/stores/', label: 'Stores', desc: 'Record, general & odds-and-ends', key: 'stores' },
+];
+const brandActive = brandItems.some(it => it.key === active);
+
+const merchItems = [
+  { href: '/merch/all/',       label: 'All',       desc: 'Every piece in the directory',     key: 'merch-all' },
+  { href: '/merch/shirts/',    label: 'Shirts',    desc: 'Tees, long sleeves, tanks',        key: 'merch-shirts' },
+  { href: '/merch/hoodies/',   label: 'Hoodies',   desc: 'Pullovers, crewnecks, sweatshirts',key: 'merch-hoodies' },
+  { href: '/merch/hats/',      label: 'Hats',      desc: 'Caps, beanies, truckers',          key: 'merch-hats' },
+  { href: '/merch/glassware/', label: 'Glassware', desc: 'Pints, mugs, tumblers',            key: 'merch-glassware' },
+  { href: '/merch/bags/',      label: 'Bags',      desc: 'Totes, packs, slings',             key: 'merch-bags' },
+  { href: '/merch/stickers/',  label: 'Stickers',  desc: 'Pins, patches, magnets',           key: 'merch-stickers' },
+];
+const merchActive = merchItems.some(it => it.key === active);
+---
+<header class="nav">
+  <div class="nav-inner">
+    <nav class="nav-links">
+      <div class="nav-group" data-nav-group>
+        <button
+          class="nav-group-trigger"
+          type="button"
+          aria-expanded="false"
+          aria-haspopup="true"
+          style={brandActive ? 'color:var(--pine)' : undefined}
+        >
+          Brands
+          <svg class="chev" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <polyline points="1,1 5,5 9,1" />
+          </svg>
+        </button>
+        <div class="nav-dropdown" role="menu">
+          {brandItems.map(it => (
+            <a href={it.href} role="menuitem" class={active === it.key ? 'active' : undefined}>
+              <strong>{it.label}</strong>
+              <span>{it.desc}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+      <div class="nav-group" data-nav-group>
+        <button
+          class="nav-group-trigger"
+          type="button"
+          aria-expanded="false"
+          aria-haspopup="true"
+          style={merchActive ? 'color:var(--pine)' : undefined}
+        >
+          Merch
+          <svg class="chev" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <polyline points="1,1 5,5 9,1" />
+          </svg>
+        </button>
+        <div class="nav-dropdown" role="menu">
+          {merchItems.map(it => (
+            <a href={it.href} role="menuitem" class={active === it.key ? 'active' : undefined}>
+              <strong>{it.label}</strong>
+              <span>{it.desc}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+      <a href="/lists/" style={active === 'lists' ? 'color:var(--pine)' : undefined}>Lists</a>
+    </nav>
+    <a href="/" class="brand">Regular Goods</a>
+    <div class="nav-right">
+      <a href="/for-brands/" class="nav-mini">For brands →</a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const groups = document.querySelectorAll('[data-nav-group]');
+  groups.forEach(group => {
+    const btn = group.querySelector('.nav-group-trigger');
+    if (!btn) return;
+    const setOpen = (v) => {
+      btn.setAttribute('aria-expanded', String(v));
+      group.classList.toggle('open', v);
+    };
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setOpen(btn.getAttribute('aria-expanded') !== 'true');
+    });
+    group.addEventListener('mouseenter', () => setOpen(true));
+    group.addEventListener('mouseleave', () => setOpen(false));
+    group.addEventListener('focusout', (e) => {
+      if (!group.contains(e.relatedTarget)) setOpen(false);
+    });
+    document.addEventListener('click', (e) => {
+      if (!group.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    });
+  });
+</script>

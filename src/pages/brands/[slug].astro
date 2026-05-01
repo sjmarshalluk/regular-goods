@@ -1,0 +1,99 @@
+---
+import Site from '../../layouts/Site.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { loadEstablishments } from '../../lib/data.js';
+import { localityLabel, shortenBrand } from '../../lib/format.js';
+
+export function getStaticPaths(){
+  return loadEstablishments()
+    .filter(e => e.slug)
+    .map(e => ({ params: { slug: e.slug }, props: { e } }));
+}
+
+const { e } = Astro.props;
+
+const products = (e.products || [])
+  .filter(p => p.image_url)
+  .map(p => ({ ...p, establishment: e }));
+
+const locality = localityLabel(e);
+const productCount = products.length;
+const logo = e.logoPath ? '/' + e.logoPath : null;
+const initials = (e.name || '?').split(/\s+/).slice(0, 2).map(w => w[0] || '').join('');
+
+// Friendly category nouns — keeps the auto-generated intro readable.
+const CATEGORY_NOUN = {
+  Brewery: 'brewery',
+  Coffee: 'coffee shop',
+  Restaurant: 'restaurant',
+  Store: 'shop',
+  Distillery: 'distillery',
+  Outdoors: 'outdoor outfitter',
+};
+const noun = CATEGORY_NOUN[e.category] || null;
+const article = noun && /^[aeiou]/i.test(noun) ? 'an' : 'a';
+
+const sentences = [];
+if (noun){
+  sentences.push(locality
+    ? `${e.name} is ${article} independent ${noun} based in ${locality}.`
+    : `${e.name} is ${article} independent ${noun}.`);
+}
+if (productCount > 0){
+  sentences.push(`${productCount} piece${productCount === 1 ? '' : 's'} shipping direct from their own shop.`);
+}
+const intro = sentences.join(' ');
+
+const meta = [];
+if (e.category) meta.push(e.category);
+if (locality) meta.push(locality);
+---
+<Site title={`${e.name} — Regular Goods`} activeNav="brands">
+
+  <section class="brand-hero">
+    <div class="container">
+      <a href="/brands/" class="brand-back">← All brands</a>
+      <div class="brand-hero-grid">
+        <div class={`brand-hero-logo${logo ? '' : ' no-img'}`}>
+          {logo && <img src={logo} alt={`${e.name} logo`} />}
+          <span class="placeholder">{initials}</span>
+        </div>
+        <div class="brand-hero-copy">
+          {meta.length > 0 && <span class="brand-hero-meta">{meta.join(' · ')}</span>}
+          <h1>{e.name}</h1>
+          {intro && <p class="brand-hero-intro">{intro}</p>}
+          <div class="brand-hero-actions">
+            {e.merchLink && (
+              <a href={e.merchLink} target="_blank" rel="noopener" class="btn-primary">
+                Shop merch <span aria-hidden="true">↗</span>
+              </a>
+            )}
+            {e.website && e.website !== e.merchLink && (
+              <a href={e.website} target="_blank" rel="noopener" class="btn-secondary">
+                Visit website <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="brand-products">
+    <div class="container">
+      <div class="sec-head">
+        <div class="left">
+          <h2>The {shortenBrand(e.name)} <em>collection.</em></h2>
+        </div>
+      </div>
+      {products.length === 0 ? (
+        <div class="browse-empty">No products listed yet — check back soon.</div>
+      ) : (
+        <div class="product-grid">
+          {products.map(p => <ProductCard p={p} />)}
+        </div>
+      )}
+    </div>
+  </section>
+
+</Site>

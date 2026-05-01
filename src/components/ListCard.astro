@@ -1,0 +1,21 @@
+---
+import { resolvePicks, productImageSrc } from '../lib/data.js';
+
+const { list } = Astro.props;
+const picks = resolvePicks(list.data.picks || []);
+const firstProduct = picks.find(p => p.kind === 'product')?.data;
+const imgSrc = (firstProduct && productImageSrc(firstProduct)) || list.data.cover || null;
+const pickCount = (list.data.picks || []).length;
+---
+<a href={`/lists/${list.slug}/`} class="list-card">
+  <div class="list-card-img">
+    {imgSrc
+      ? <img src={imgSrc} alt={list.data.title} loading="lazy" />
+      : <span class="list-card-img-placeholder" />}
+  </div>
+  <div class="list-card-body">
+    <span class="kicker">{pickCount} pick{pickCount === 1 ? '' : 's'}</span>
+    <h3>{list.data.title}</h3>
+    {list.data.intro && <p>{list.data.intro}</p>}
+  </div>
+</a>

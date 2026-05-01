@@ -1,0 +1,24 @@
+---
+import { hash, localityLabel } from '../lib/format.js';
+const TINTS = ['c1','c2','c3','c4','c5','c6'];
+function tintForCard(slug){ return TINTS[hash(slug || '') % TINTS.length]; }
+
+const { e } = Astro.props;
+const tint = tintForCard(e.slug || e.name);
+const logo = e.logoPath || null;          // e.g. "logos/aslan.png"
+const logoSrc = logo ? '/' + logo : null; // public/logos/* is mounted at /logos
+const initials = (e.name || '?').split(/\s+/).slice(0, 2).map(w => w[0] || '').join('');
+const href = e.slug ? `/brands/${e.slug}/` : (e.merchLink || e.website || '#');
+const locality = localityLabel(e);
+---
+<a href={href} class={`brew-card ${tint}`}>
+  <div class={`brew-logo${logo ? '' : ' no-img'}`}>
+    {logoSrc && <img src={logoSrc} alt={`${e.name} logo`} loading="lazy" onerror="this.parentElement.classList.add('no-img')" />}
+    <span class="placeholder">{initials}</span>
+  </div>
+  <div class="brew-meta">
+    <h4>{e.name}</h4>
+    {locality && <div class="city">{locality}</div>}
+  </div>
+  <div class="brew-foot"><span>View merch</span><span class="arr">→</span></div>
+</a>

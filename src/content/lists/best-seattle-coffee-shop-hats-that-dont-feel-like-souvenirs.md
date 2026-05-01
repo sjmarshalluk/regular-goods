@@ -1,0 +1,24 @@
+---
+title: "Best Seattle Coffee Shop Hats (That Don’t Feel Like Souvenirs)"
+intro: "Most brewery and cider house headwear reads like a gift shop afterthought. These don't."
+lede: "There's a specific kind of hat that lives in the back of a brewery taproom, hung on a peg near the register — unstructured, slightly faded, logo small enough that it doesn't announce itself. It's the one regulars actually wear home.\n\nThe Pacific Northwest has enough of these to fill a list worth reading. Breweries from Bellingham to Spokane, a cidery in Seattle, a taproom on Ballard's industrial edge — they've each put out headwear that holds up outside the building where you bought it. No screen-printed foam-front trucker hats, no iron-on logos on polyester caps.\n\nThis list sticks to structured and unstructured caps and one knit beanie that earns its place. The through-line is restraint: logos that don't over-explain, blanks that wear in rather than wearing out."
+metaDescription: "A curated list of hats from Pacific Northwest breweries and cideries — including picks from Seattle, Bellingham, and Spokane — that wear like everyday headwear."
+outro: "Brewery headwear tends to age into the better version of itself — the camo fades, the twill softens, the patch gets a little road-worn. These five hold up to that process without embarrassing anyone."
+pubDate: 2026-04-29
+picks:
+  - product: "aslan/camo-dad-hat"
+    blurb: "Realtree camo shell with a script Aslan logo — the Bellingham brewery leaning into the outdoors without making it a whole statement."
+    body: "Aslan Brewing operates out of Bellingham, where the trailhead and the taproom are closer together than in most cities. The camo dad hat reflects that — Realtree-pattern shell, unstructured low-profile crown, with 'Aslan' in a soft script embroidered across the front. It's a strange combination that works because the script is light-handed: not screaming brewery branding over a hunting pattern. At $25 it's one of the more considered pieces the Bellingham taproom stocks."
+  - product: "no-li/no-li-vintage-alpine-hat"
+    blurb: "Cream twill, navy brim, embroidered mountain range: the Spokane brewhouse in a hat that looks like it came from a 1970s national park gift shop."
+    body: "No-Li Brewhouse sits on the Spokane River in northeast Washington, and this vintage alpine hat reads like a nod to the region's outdoor identity without resorting to flannel-and-fleece clichés. The cream twill crown pairs with a navy brim, and the embroidery pulls three colors — navy script, gold mountains, red stars — into something that lands closer to a minor-league baseball cap than standard brewery headwear. The unstructured fit and the flat brim give it a worn-in look fresh out of the bag."
+  - product: "cloudburst/teal-sports-hat"
+    blurb: "Teal micro-perforated shell with a small chest-style patch — closer to a vintage sports cap than anything a brewery would typically stock."
+    body: "Cloudburst Brewing operates in Seattle's SoDo neighborhood, and the Teal Sports Hat is one of the more sports-coded pieces on this list — teal micro-mesh body, structured front panel, small circular logo patch at center front. It reads like a nod to Seattle's color history without being explicit about it. The perforated fabric makes it a warm-weather option that most brewery caps aren't, and at $26 it's priced to actually get worn rather than sit on a shelf."
+  - product: "yonder-cider/camp-patch-hat"
+    blurb: "Sage nylon five-panel with a red-and-gold woven camp patch. Looks like it belongs on a boat or a trail, not just a taproom shelf."
+    body: "Yonder Cider Co. is a Seattle cidery, and the Camp Patch Hat is a five-panel nylon cap in a washed sage — the kind of color that photographs well on a boat dock or a tailgate. The front patch is a rectangular woven label in red with a gold border, white block lettering: workwear-adjacent branding that leans utilitarian rather than craft-cute. The nylon shell will outlast most cotton caps in Pacific Northwest weather, which makes the $30 price point easy to justify."
+  - product: "stoup/hats"
+    blurb: "Black ribbed knit beanie with a small multicolor Stoup label on the cuff — understated enough that the logo barely registers at a distance."
+    body: "Stoup Brewing's Ballard taproom has been a neighborhood anchor since 2013, and the black ribbed knit beanie is the kind of low-key piece that fits the spot. The entire branding load is carried by a small woven label on the cuff — multicolor Stoup lettering on a black ground, visible but not insistent. The waffle-knit texture adds some weight without going full dock worker, and the rolled cuff keeps the silhouette clean. It's a winter staple that doesn't require explaining to anyone."
+---

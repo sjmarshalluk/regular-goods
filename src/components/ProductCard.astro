@@ -1,0 +1,28 @@
+---
+import { hash, shortenBrand, shortProductNoun } from '../lib/format.js';
+import { productImageSrc } from '../lib/data.js';
+
+const DECOR_TINTS = ['peach','cream','butter','sky','moss','rust','pine'];
+function tintForProduct(slug, file){
+  return DECOR_TINTS[hash((slug || '') + (file || '')) % DECOR_TINTS.length];
+}
+
+const { p, rank = null, extraClass = '' } = Astro.props;
+const imgSrc = productImageSrc(p);
+const tint = tintForProduct(p.establishment.slug || p.establishment.name, imgSrc || '');
+const href = p.product_url || p.establishment.merchLink || p.establishment.website || '#';
+const brandShort = shortenBrand(p.establishment.name);
+const noun = shortProductNoun(p.title, p.category);
+const caption = `${brandShort} ${noun}`;
+const price = (p.price || '').replace(/\s*USD\b/gi, '').replace(/\s+/g, ' ').trim();
+---
+<a href={href} target="_blank" rel="noopener" class={`prod-card${extraClass ? ' ' + extraClass : ''}`} title={p.title || ''}>
+  {rank && <span class="loved-rank">{rank}</span>}
+  <div class={`prod-img ${tint}`}>
+    <img class="real" src={imgSrc} alt={p.title || ''} loading="lazy" />
+  </div>
+  <div class="prod-meta">
+    <div class="prod-caption">{caption}</div>
+    {price && <div class="prod-price">{price}</div>}
+  </div>
+</a>

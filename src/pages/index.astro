@@ -1,0 +1,255 @@
+---
+import { getCollection } from 'astro:content';
+import Site from '../layouts/Site.astro';
+import Hero from '../components/Hero.astro';
+import Ticker from '../components/Ticker.astro';
+import EstabCard from '../components/EstabCard.astro';
+import ProductCard from '../components/ProductCard.astro';
+import ListCard from '../components/ListCard.astro';
+import {
+  loadEstablishments, byCategory, allProducts,
+  pickProducts, featuredProducts, pickFeaturedBreweries,
+} from '../lib/data.js';
+
+const latestLists = (await getCollection('lists'))
+  .sort((a, b) => (b.data.pubDate?.getTime() || 0) - (a.data.pubDate?.getTime() || 0))
+  .slice(0, 4);
+
+const estabs = loadEstablishments();
+const products = allProducts(estabs);
+const breweries = byCategory(estabs, 'Brewery', 'Distillery');
+const tickerNames = estabs.map(e => e.name);
+
+// "Merch we love" — manually curated via featured: true in JSON, fall back to sample
+const handPicked = featuredProducts(products);
+const merchWeLove = handPicked.length > 0
+  ? handPicked.slice(0, 12)
+  : pickProducts(products, 12, { perBrandMax: 2 });
+
+// Brewery T-Shirts — apparel + tee/t-shirt + Brewery|Distillery
+const isTee = p => /\b(tee|t[\-\s]?shirt|tshirt)\b/i.test(p.title || '');
+const isBreweryProduct = p => p.establishment.category === 'Brewery' || p.establishment.category === 'Distillery';
+const breweryTees = pickProducts(products, 12, {
+  productCategory: 'apparel',
+  filter: p => isTee(p) && isBreweryProduct(p),
+  perBrandMax: 1,
+});
+
+const glassware = pickProducts(products, 6, { productCategory: 'glassware', perBrandMax: 1 });
+const accessories = pickProducts(products, 6, { productCategory: 'accessory', perBrandMax: 1 });
+const featuredBrews = pickFeaturedBreweries(breweries, 12);
+
+// Category counts for the color blocks
+const counts = {};
+products.forEach(p => { counts[p.category] = (counts[p.category] || 0) + 1; });
+const catLabel = key => {
+  const aliases = ({
+    apparel: ['apparel'],
+    hoodie: ['apparel'],
+    hat: ['accessory'],
+    glassware: ['glassware'],
+    sticker: ['accessory'],
+    accessory: ['accessory'],
+  })[key] || [key];
+  const total = aliases.reduce((sum, k) => sum + (counts[k] || 0), 0);
+  return total > 0 ? `${total} pieces` : 'Coming soon';
+};
+
+// Editorial spotlight: brewery with the most products + a hero apparel image
+const spotlight = breweries
+  .filter(b => (b.products || []).length > 0)
+  .sort((a, b) => (b.productCount || 0) - (a.productCount || 0))[0];
+const spotlightProduct = spotlight && (
+  (spotlight.products || []).find(p => /\b(tee|hoodie|hat|sweatshirt)\b/i.test(p.title || ''))
+  || spotlight.products?.[0]
+);
+const spotlightImage = spotlightProduct
+  ? (spotlightProduct.local_image ? `/images/${spotlightProduct.local_image}` : spotlightProduct.image_url)
+  : null;
+---
+<Site title="Regular Goods — Merch from the best independent breweries in Washington">
+
+  <Hero />
+
+  <Ticker items={tickerNames} />
+
+  <section id="shop">
+    <div class="container">
+      <div class="sec-head">
+        <div class="left">
+          <h2>Merch we love</h2>
+        </div>
+        <a href="/breweries/" class="more">View all breweries <span>→</span></a>
+      </div>
+      <div class="product-grid">
+        {merchWeLove.map(p => <ProductCard p={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="email-strip">
+    <div class="container">
+      <div class="email-frame">
+        <div class="email-grid">
+          <div>
+            <h2>New drops, every<br/><em>Friday morning.</em></h2>
+            <p>One email a week. New products, featured breweries, and the occasional gift guide. No spam — and easy to leave whenever.</p>
+          </div>
+          <div>
+            <form class="email-form" onsubmit="event.preventDefault();this.querySelector('button').textContent='Subscribed ✓'">
+              <input type="email" placeholder="your@email.com" required />
+              <button type="submit">Subscribe →</button>
+            </form>
+            <div class="email-foot">
+              <span>One email a week</span>
+              <span>No spam, ever</span>
+              <span>Easy unsubscribe</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="brewery-tees">
+    <div class="container">
+      <div class="sec-head">
+        <div class="left"><h2>Brewery T-Shirts</h2></div>
+        <a href="/breweries/" class="more">View all breweries <span>→</span></a>
+      </div>
+      <div class="product-grid">
+        {breweryTees.map(p => <ProductCard p={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section id="glassware">
+    <div class="container">
+      <div class="sec-head">
+        <div class="left"><h2>Glassware</h2></div>
+        <a href="/breweries/" class="more">View all <span>→</span></a>
+      </div>
+      <div class="product-grid">
+        {glassware.map(p => <ProductCard p={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section id="accessories">
+    <div class="container">
+      <div class="sec-head">
+        <div class="left"><h2>Accessories</h2></div>
+        <a href="/breweries/" class="more">View all <span>→</span></a>
+      </div>
+      <div class="product-grid">
+        {accessories.map(p => <ProductCard p={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section id="breweries">
+    <div class="container">
+      <div class="sec-head">
+        <div class="left"><h2>Popular breweries</h2></div>
+        <a href="/breweries/" class="more">All {breweries.length} breweries <span>→</span></a>
+      </div>
+      <div class="breweries-grid">
+        {featuredBrews.map(e => <EstabCard e={e} />)}
+      </div>
+    </div>
+  </section>
+
+  <section id="collections">
+    <div class="container">
+      <div class="sec-head">
+        <div class="left"><h2>Shop by category</h2></div>
+        <a href="/breweries/" class="more">All breweries <span>→</span></a>
+      </div>
+      <div class="cat-grid">
+        <a href="/breweries/" class="cat-card c-tee">
+          <span class="cat-pic">[ folded tees ]</span>
+          <div><div class="cat-name">Tees</div><div class="cat-count">{catLabel('apparel')}</div></div>
+        </a>
+        <a href="/breweries/" class="cat-card c-hood">
+          <span class="cat-pic">[ stacked hoodies ]</span>
+          <div><div class="cat-name">Hoodies</div><div class="cat-count">{catLabel('hoodie')}</div></div>
+        </a>
+        <a href="/breweries/" class="cat-card c-hat">
+          <span class="cat-pic">[ caps & beanies ]</span>
+          <div><div class="cat-name">Hats</div><div class="cat-count">{catLabel('hat')}</div></div>
+        </a>
+        <a href="/breweries/" class="cat-card c-glass">
+          <span class="cat-pic">[ pints & glassware ]</span>
+          <div><div class="cat-name">Glassware</div><div class="cat-count">{catLabel('glassware')}</div></div>
+        </a>
+        <a href="/breweries/" class="cat-card c-stick">
+          <span class="cat-pic">[ stickers & pins ]</span>
+          <div><div class="cat-name">Stickers</div><div class="cat-count">{catLabel('sticker')}</div></div>
+        </a>
+        <a href="/breweries/" class="cat-card c-gift">
+          <span class="cat-pic">[ gift sets ]</span>
+          <div><div class="cat-name">Gifts</div><div class="cat-count">{catLabel('accessory')}</div></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {spotlight && (
+    <section class="editorial" id="spotlight">
+      <div class="container">
+        <div class="editorial-grid">
+          <div class="editorial-photo">
+            {spotlightImage && <img class="real" src={spotlightImage} alt={spotlight.name} loading="lazy" />}
+            <span class="cap">{spotlight.town || 'Washington'}</span>
+            <div class="stamp">Issue<br/>N° 04</div>
+          </div>
+          <div>
+            <span class="eyebrow">Brewery spotlight · N° 04</span>
+            <h2>{spotlight.name} <em>{spotlight.town ? '— ' + spotlight.town : ''}</em></h2>
+            <p class="deck">{spotlight.productCount} pieces shipping right now from their own taproom.</p>
+            <p>Visit the shop direct — every order is fulfilled by {spotlight.name}, with the merch designed and made for their fans first.</p>
+            <a href={spotlight.merchLink || spotlight.website || '#'} class="editorial-cta" target="_blank" rel="noopener">Visit {spotlight.name} →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {latestLists.length > 0 && (
+    <section id="lists">
+      <div class="container">
+        <div class="sec-head">
+          <div class="left">
+            <h2>Latest <em>lists.</em></h2>
+            <p class="sub">Hand-picked rundowns of the merch we love right now.</p>
+          </div>
+          <a href="/lists/" class="more">All lists <span>→</span></a>
+        </div>
+        <div class="lists-grid">
+          {latestLists.map(l => <ListCard list={l} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="merchant-cta" id="for-businesses">
+    <div class="container">
+      <div class="merchant-grid">
+        <div>
+          <span class="eyebrow">For brands · Apply to list</span>
+          <h2>Own a brand?<br/><em>Let's get you on here.</em></h2>
+          <p>We launch premium online merch stores for independent brands — zero inventory, fully managed, monthly payouts. Free 48-hour preview, no commitment.</p>
+          <div class="merchant-actions">
+            <a href="/merchants/" class="btn-cream">Learn about the program →</a>
+            <a href="/merchants/#cta" class="btn-outline">Already listed? Claim your page</a>
+          </div>
+        </div>
+        <div class="merchant-side">
+          <span class="em">Rule of thumb</span>
+          If your customers wear your stickers now, they'll happily wear your merch.
+        </div>
+      </div>
+    </div>
+  </section>
+
+</Site>

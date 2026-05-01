@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Regular Goods · Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --pine:#1a3a2a; --pine-2:#0f2a1d; --cream:#fff; --cream-2:#f5f3ee;
+    --ink:#0e0f0c; --ink-soft:#4a4d46; --ink-mute:#8a8a80;
+    --rule:#ececea; --accent:#f4d96a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);
+    font-family:"Geist","Helvetica Neue",sans-serif;line-height:1.4}
+  header{padding:18px 28px;border-bottom:1px solid var(--rule);display:flex;align-items:center;
+    justify-content:space-between;gap:14px;background:#fff;position:sticky;top:0;z-index:10}
+  header h1{font-size:18px;margin:0;letter-spacing:-0.01em;font-weight:600}
+  header h1 small{font-family:"JetBrains Mono",monospace;font-size:11px;
+    color:var(--ink-mute);font-weight:400;letter-spacing:0.06em;text-transform:uppercase;margin-left:10px}
+  .container{display:grid;grid-template-columns:1fr 1.4fr;gap:0;min-height:calc(100vh - 60px)}
+  .left{padding:28px;border-right:1px solid var(--rule);background:#fff;overflow-y:auto;max-height:calc(100vh - 60px)}
+  .right{padding:28px;background:var(--cream-2);overflow-y:auto;max-height:calc(100vh - 60px)}
+  label{display:block;font-family:"JetBrains Mono",monospace;font-size:10px;text-transform:uppercase;
+    letter-spacing:0.08em;color:var(--ink-mute);margin-bottom:6px;margin-top:18px;font-weight:500}
+  input[type="text"], textarea{width:100%;padding:10px 12px;border:1px solid var(--rule);
+    border-radius:8px;font:inherit;color:var(--ink);background:#fff}
+  input[type="text"]:focus, textarea:focus{outline:0;border-color:var(--pine)}
+  textarea{min-height:80px;resize:vertical}
+  textarea.lede-ta{min-height:160px;font-size:14px;line-height:1.55}
+  .slug-row{display:flex;align-items:center;gap:6px}
+  .slug-row span{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--ink-mute)}
+  .slug-row input{flex:1}
+  button.primary{background:var(--pine);color:#fff;padding:12px 22px;border-radius:999px;
+    font:inherit;font-size:14px;font-weight:500;border:0;cursor:pointer;margin-top:18px}
+  button.primary:hover{background:var(--pine-2)}
+  button.primary:disabled{opacity:.5;cursor:not-allowed}
+  button.ghost{background:transparent;color:var(--ink-soft);padding:6px 10px;border-radius:6px;
+    font:inherit;font-size:12px;border:1px solid var(--rule);cursor:pointer}
+  button.ghost:hover{color:var(--pine);border-color:var(--pine)}
+
+  .browse-search{display:flex;align-items:center;gap:8px;background:#fff;
+    border:1px solid var(--rule);border-radius:999px;padding:10px 16px;margin-bottom:14px}
+  .browse-search input{flex:1;border:0;outline:0;background:transparent;font:inherit;font-size:14px}
+  .filter-tabs{display:flex;gap:4px;margin-bottom:14px;flex-wrap:wrap}
+  .filter-tabs button{font:inherit;font-family:"JetBrains Mono",monospace;font-size:10px;
+    text-transform:uppercase;letter-spacing:0.06em;padding:6px 10px;border-radius:999px;
+    border:1px solid var(--rule);background:#fff;cursor:pointer;color:var(--ink-soft)}
+  .filter-tabs button.active{background:var(--pine);color:#fff;border-color:var(--pine)}
+
+  .pickable{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .pickable .item{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:8px;
+    cursor:pointer;display:flex;gap:10px;align-items:center;transition:border-color .12s}
+  .pickable .item:hover{border-color:var(--pine)}
+  .pickable .item.selected{background:var(--cream-2);border-color:var(--pine)}
+  .pickable .thumb{width:40px;height:40px;flex:0 0 auto;border-radius:6px;background:var(--cream-2);
+    object-fit:cover;display:block}
+  .pickable .meta{font-size:12px;line-height:1.25;min-width:0;flex:1}
+  .pickable .meta strong{display:block;font-weight:500;color:var(--ink);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pickable .meta span{display:block;color:var(--ink-mute);font-size:10px;
+    font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:0.06em}
+
+  .picks{display:flex;flex-direction:column;gap:8px}
+  .pick{background:#fff;border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:8px;
+    border:1px solid var(--rule)}
+  .pick.has-blurb{border-color:rgba(26,58,42,.25)}
+  .pick-row{display:flex;gap:10px;align-items:center}
+  .pick .ord{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-mute);
+    width:18px;text-align:right}
+  .pick .thumb{width:36px;height:36px;border-radius:6px;background:var(--cream-2);object-fit:cover}
+  .pick .meta{flex:1;font-size:13px;line-height:1.25;min-width:0}
+  .pick .meta strong{display:block;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pick .meta span{font-family:"JetBrains Mono",monospace;font-size:10px;
+    color:var(--ink-mute);text-transform:uppercase;letter-spacing:0.06em}
+  .pick-actions{display:flex;gap:4px;align-items:center}
+  .pick-actions button{padding:4px 8px;font-size:11px}
+  .pick-actions .blurb-toggle{font-family:"JetBrains Mono",monospace;font-size:10px;
+    text-transform:uppercase;letter-spacing:0.06em;padding:4px 8px}
+  .pick-actions .blurb-toggle.has{color:var(--pine);border-color:var(--pine)}
+  .pick-detail{display:none;flex-direction:column;gap:10px}
+  .pick.expanded .pick-detail{display:flex}
+  .pick-field{display:flex;flex-direction:column;gap:4px}
+  .pick-field-label{font-family:"JetBrains Mono",monospace;font-size:9px;
+    text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-mute)}
+  .pick-detail textarea{width:100%;resize:vertical;padding:8px 10px;
+    border:1px solid var(--rule);border-radius:6px;font:inherit;font-size:13px;line-height:1.45;
+    color:var(--ink);background:#fff}
+  .pick-detail textarea:focus{outline:0;border-color:var(--pine)}
+  .pick-detail textarea.blurb-ta{min-height:62px}
+  .pick-detail textarea.body-ta{min-height:110px}
+  .pick-field-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;
+    font-family:"JetBrains Mono",monospace;
+    font-size:10px;color:var(--ink-mute);text-transform:uppercase;letter-spacing:0.06em}
+  .hint{font-family:"JetBrains Mono",monospace;font-size:10px;
+    text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-mute);font-weight:400;margin-left:4px}
+
+  .label-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .label-row label{margin:18px 0 6px}
+  .ai-btn{font-family:"JetBrains Mono",monospace;font-size:10px;text-transform:uppercase;
+    letter-spacing:0.06em;padding:5px 10px;border-radius:999px;border:1px solid var(--rule);
+    background:#fff;cursor:pointer;color:var(--ink-soft);display:inline-flex;align-items:center;gap:4px}
+  .ai-btn:hover{color:var(--pine);border-color:var(--pine)}
+  .ai-btn:disabled{opacity:.5;cursor:wait}
+  .ai-btn[hidden]{display:none}
+  .ai-btn .spark{font-size:11px}
+  .actions-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .actions-row .primary{margin-top:0}
+  .actions-row .ai-btn{padding:10px 16px;font-size:11px}
+  .empty{text-align:center;color:var(--ink-mute);font-size:13px;padding:32px}
+  .status{margin-top:12px;font-size:12px;color:var(--ink-soft)}
+  .status.ok{color:var(--pine)}
+  .status.err{color:#c97a4a}
+
+  details.lists{margin-top:24px}
+  details.lists summary{cursor:pointer;font-family:"JetBrains Mono",monospace;font-size:11px;
+    text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-mute);padding:8px 0}
+  details.lists ul{list-style:none;margin:6px 0 0;padding:0}
+  details.lists li{padding:8px 12px;background:#fff;border:1px solid var(--rule);
+    border-radius:8px;margin-bottom:4px;display:flex;justify-content:space-between;align-items:center;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Regular Goods · Admin <small>localhost only</small></h1>
+  <button class="ghost" id="newBtn">+ New list</button>
+</header>
+
+<div class="container">
+
+  <div class="left">
+    <label>Title</label>
+    <input id="title" type="text" placeholder="e.g. Top 5 Ballard Brewery Tees" />
+
+    <label>Slug</label>
+    <div class="slug-row">
+      <span>/lists/</span>
+      <input id="slug" type="text" placeholder="ballard-brewery-tees" />
+      <span>/</span>
+    </div>
+
+    <div class="label-row">
+      <label>Intro <span class="hint">dek · 1–3 sentences under the H1</span></label>
+      <button class="ai-btn" id="genIntroBtn" hidden type="button" title="Generate intro/dek from title + picks">
+        <span class="spark">✨</span> Generate
+      </button>
+    </div>
+    <textarea id="intro" placeholder="The dek — 1–3 sentences. Sets the angle."></textarea>
+
+    <div class="label-row">
+      <label>Lede <span class="hint" id="ledeCount"></span></label>
+      <button class="ai-btn" id="genLedeBtn" hidden type="button" title="Generate longer opening (2–3 paragraphs)">
+        <span class="spark">✨</span> Generate
+      </button>
+    </div>
+    <textarea id="lede" class="lede-ta" placeholder="Longer opening — 2–3 paragraphs. Separate with a blank line. Concrete scene first, then narrow to the list."></textarea>
+
+    <div class="label-row">
+      <label>Meta description <span class="hint" id="metaCount"></span></label>
+      <button class="ai-btn" id="genMetaBtn" hidden type="button" title="Generate meta description for search engines">
+        <span class="spark">✨</span> Generate
+      </button>
+    </div>
+    <input id="metaDescription" type="text" placeholder="One sentence for search engines (140–160 chars)" />
+
+    <label>Picks (<span id="picksCount">0</span>)</label>
+    <div class="picks" id="picks"></div>
+
+    <div class="label-row">
+      <label>Outro</label>
+      <button class="ai-btn" id="genOutroBtn" hidden type="button" title="Generate closing paragraph">
+        <span class="spark">✨</span> Generate
+      </button>
+    </div>
+    <textarea id="outro" placeholder="A short closing paragraph (2–4 sentences)…"></textarea>
+
+    <div class="actions-row">
+      <button class="primary" id="saveBtn">Save list</button>
+      <button class="ai-btn" id="autoFillBtn" hidden type="button"
+        title="Generate intro, meta, outro, and any empty blurbs/bodies in one call">
+        <span class="spark">✨</span> Auto-fill empty
+      </button>
+    </div>
+    <div class="status" id="status"></div>
+
+    <details class="lists">
+      <summary>Existing lists</summary>
+      <ul id="existingLists"></ul>
+    </details>
+  </div>
+
+  <div class="right">
+    <div class="browse-search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+      <input id="search" type="search" placeholder="Search products and brands…" autocomplete="off" />
+    </div>
+    <div class="filter-tabs" id="tabs">
+      <button data-tab="all" class="active">All</button>
+      <button data-tab="product">Products</button>
+      <button data-tab="brand">Brands</button>
+      <button data-tab="apparel">Apparel</button>
+      <button data-tab="glassware">Glassware</button>
+      <button data-tab="accessory">Accessories</button>
+    </div>
+    <div class="pickable" id="pickable"></div>
+  </div>
+
+</div>
+
+<script>
+let DATA = [];
+let SEARCH_INDEX = []; // [{ kind, ref, name, sub, image, category, brandName, brandCategory }]
+let picks = []; // ordered list of refs
+let activeTab = 'all';
+let AI_ENABLED = false;
+
+async function loadConfig(){
+  try {
+    const res = await fetch('/api/config');
+    const cfg = await res.json();
+    AI_ENABLED = !!cfg.aiEnabled;
+  } catch { AI_ENABLED = false; }
+  // Top-level buttons
+  for (const id of ['genIntroBtn', 'genLedeBtn', 'genMetaBtn', 'genOutroBtn', 'autoFillBtn']){
+    const el = document.getElementById(id);
+    if (el) el.hidden = !AI_ENABLED;
+  }
+  // Per-pick buttons re-render with the flag
+  renderPicks();
+}
+
+function setStatus(text, kind = ''){
+  const el = document.getElementById('status');
+  el.textContent = text;
+  el.className = 'status' + (kind ? ' ' + kind : '');
+}
+
+async function callGenerate(payload, btn){
+  const orig = btn ? btn.innerHTML : null;
+  if (btn){ btn.disabled = true; btn.innerHTML = '<span class="spark">…</span> Generating'; }
+  try {
+    const res = await fetch('/api/generate', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const body = await res.json();
+    if (!res.ok || !body.ok) throw new Error(body.error || 'generate failed');
+    return body;
+  } finally {
+    if (btn){ btn.disabled = false; btn.innerHTML = orig; }
+  }
+}
+
+function currentListPayload(){
+  return {
+    title: document.getElementById('title').value.trim(),
+    intro: document.getElementById('intro').value.trim(),
+    lede:  document.getElementById('lede').value.trim(),
+    metaDescription: document.getElementById('metaDescription').value.trim(),
+    outro: document.getElementById('outro').value.trim(),
+    picks: picks.map(p => ({
+      ...(p.product ? { product: p.product } : { brand: p.brand }),
+      ...(p.blurb ? { blurb: p.blurb } : {}),
+      ...(p.body  ? { body:  p.body  } : {}),
+    })),
+  };
+}
+
+function updateMetaCount(){
+  const el = document.getElementById('metaDescription');
+  const out = document.getElementById('metaCount');
+  if (!out) return;
+  const n = (el?.value || '').length;
+  out.textContent = `${n} chars · 140–160 ideal`;
+}
+
+function updateLedeCount(){
+  const el = document.getElementById('lede');
+  const out = document.getElementById('ledeCount');
+  if (!out) return;
+  const n = (el?.value || '').length;
+  out.textContent = `${n} chars · 600–1000 ideal · 2–3 paragraphs`;
+}
+
+window.generateIntro = async () => {
+  const btn = document.getElementById('genIntroBtn');
+  const base = currentListPayload();
+  if (!base.title){ setStatus('Add a title first', 'err'); return; }
+  if (base.picks.length === 0){ setStatus('Add at least one pick first', 'err'); return; }
+  setStatus('Generating intro…');
+  try {
+    const out = await callGenerate({ kind: 'intro', ...base }, btn);
+    if (out.intro){ document.getElementById('intro').value = out.intro; }
+    setStatus('Intro generated', 'ok');
+  } catch (e){ setStatus(e.message, 'err'); }
+};
+
+window.generateLede = async () => {
+  const btn = document.getElementById('genLedeBtn');
+  const base = currentListPayload();
+  if (!base.title){ setStatus('Add a title first', 'err'); return; }
+  if (base.picks.length === 0){ setStatus('Add at least one pick first', 'err'); return; }
+  setStatus('Generating lede…');
+  try {
+    const out = await callGenerate({ kind: 'lede', ...base }, btn);
+    if (out.lede){
+      document.getElementById('lede').value = out.lede;
+      updateLedeCount();
+    }
+    setStatus('Lede generated', 'ok');
+  } catch (e){ setStatus(e.message, 'err'); }
+};
+
+window.generateBlurb = async (i) => {
+  const btn = document.querySelector(`.pick[data-i="${i}"] .pick-gen-blurb`);
+  const base = currentListPayload();
+  if (base.picks.length === 0) return;
+  setStatus(`Generating blurb for pick ${i + 1}…`);
+  try {
+    const out = await callGenerate({ kind: 'blurb', pickIndex: i, ...base }, btn);
+    const text = out.blurbs?.[String(i)];
+    if (text){
+      picks[i] = { ...picks[i], blurb: text };
+      const ref = picks[i].product || picks[i].brand;
+      expandedBlurbs.add(ref);
+      renderPicks();
+    }
+    setStatus(`Blurb ${i + 1} generated`, 'ok');
+  } catch (e){ setStatus(e.message, 'err'); }
+};
+
+window.generateBody = async (i) => {
+  const btn = document.querySelector(`.pick[data-i="${i}"] .pick-gen-body`);
+  const base = currentListPayload();
+  if (base.picks.length === 0) return;
+  setStatus(`Generating body for pick ${i + 1}…`);
+  try {
+    const out = await callGenerate({ kind: 'body', pickIndex: i, ...base }, btn);
+    const text = out.bodies?.[String(i)];
+    if (text){
+      picks[i] = { ...picks[i], body: text };
+      const ref = picks[i].product || picks[i].brand;
+      expandedBlurbs.add(ref);
+      renderPicks();
+    }
+    setStatus(`Body ${i + 1} generated`, 'ok');
+  } catch (e){ setStatus(e.message, 'err'); }
+};
+
+window.generateMeta = async () => {
+  const btn = document.getElementById('genMetaBtn');
+  const base = currentListPayload();
+  if (!base.title){ setStatus('Add a title first', 'err'); return; }
+  if (base.picks.length === 0){ setStatus('Add at least one pick first', 'err'); return; }
+  setStatus('Generating meta description…');
+  try {
+    const out = await callGenerate({ kind: 'meta', ...base }, btn);
+    if (out.metaDescription){
+      document.getElementById('metaDescription').value = out.metaDescription;
+      updateMetaCount();
+    }
+    setStatus('Meta description generated', 'ok');
+  } catch (e){ setStatus(e.message, 'err'); }
+};
+
+window.generateOutro = async () => {
+  const btn = document.getElementById('genOutroBtn');
+  const base = currentListPayload();
+  if (!base.title){ setStatus('Add a title first', 'err'); return; }
+  if (base.picks.length === 0){ setStatus('Add at least one pick first', 'err'); return; }
+  setStatus('Generating outro…');
+  try {
+    const out = await callGenerate({ kind: 'outro', ...base }, btn);
+    if (out.outro){ document.getElementById('outro').value = out.outro; }
+    setStatus('Outro generated', 'ok');
+  } catch (e){ setStatus(e.message, 'err'); }
+};
+
+window.autoFillEmpty = async () => {
+  const btn = document.getElementById('autoFillBtn');
+  const base = currentListPayload();
+  if (!base.title){ setStatus('Add a title first', 'err'); return; }
+  if (base.picks.length === 0){ setStatus('Add at least one pick first', 'err'); return; }
+  setStatus('Auto-filling empty fields…');
+  try {
+    const out = await callGenerate({ kind: 'all', ...base }, btn);
+    const filled = [];
+    if (out.intro && !document.getElementById('intro').value.trim()){
+      document.getElementById('intro').value = out.intro;
+      filled.push('intro');
+    }
+    if (out.lede && !document.getElementById('lede').value.trim()){
+      document.getElementById('lede').value = out.lede;
+      updateLedeCount();
+      filled.push('lede');
+    }
+    if (out.metaDescription && !document.getElementById('metaDescription').value.trim()){
+      document.getElementById('metaDescription').value = out.metaDescription;
+      updateMetaCount();
+      filled.push('meta');
+    }
+    if (out.outro && !document.getElementById('outro').value.trim()){
+      document.getElementById('outro').value = out.outro;
+      filled.push('outro');
+    }
+    let blurbsTouched = 0;
+    for (const [k, text] of Object.entries(out.blurbs || {})){
+      const idx = Number(k);
+      if (Number.isFinite(idx) && picks[idx] && !(picks[idx].blurb || '').trim()){
+        picks[idx] = { ...picks[idx], blurb: text };
+        const ref = picks[idx].product || picks[idx].brand;
+        expandedBlurbs.add(ref);
+        blurbsTouched++;
+      }
+    }
+    let bodiesTouched = 0;
+    for (const [k, text] of Object.entries(out.bodies || {})){
+      const idx = Number(k);
+      if (Number.isFinite(idx) && picks[idx] && !(picks[idx].body || '').trim()){
+        picks[idx] = { ...picks[idx], body: text };
+        const ref = picks[idx].product || picks[idx].brand;
+        expandedBlurbs.add(ref);
+        bodiesTouched++;
+      }
+    }
+    if (blurbsTouched) filled.push(`${blurbsTouched} blurb${blurbsTouched === 1 ? '' : 's'}`);
+    if (bodiesTouched) filled.push(`${bodiesTouched} ${bodiesTouched === 1 ? 'body' : 'bodies'}`);
+    if (blurbsTouched || bodiesTouched) renderPicks();
+    setStatus(`Auto-fill: ${filled.length ? filled.join(' + ') : 'nothing to fill'}`, 'ok');
+  } catch (e){ setStatus(e.message, 'err'); }
+};
+
+function slugify(s){
+  return String(s ?? '').toLowerCase()
+    .replace(/[‘’'`]/g, '')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
+async function loadData(){
+  const res = await fetch('/api/data');
+  DATA = await res.json();
+  buildIndex();
+  render();
+}
+
+async function loadLists(){
+  const res = await fetch('/api/lists');
+  const lists = await res.json();
+  const ul = document.getElementById('existingLists');
+  ul.innerHTML = lists.length === 0
+    ? '<li><span style="color:var(--ink-mute)">No lists yet</span></li>'
+    : lists.map(l => `
+      <li>
+        <a href="javascript:loadFromExisting('${l.slug}')">${l.slug}</a>
+        <button class="ghost" onclick="deleteList('${l.slug}')">delete</button>
+      </li>
+    `).join('');
+}
+
+window.deleteList = async (slug) => {
+  if (!confirm(`Delete /lists/${slug}/?`)) return;
+  await fetch(`/api/lists/${slug}`, { method: 'DELETE' });
+  loadLists();
+};
+
+// Parse a JSON-style quoted YAML scalar: "Text with \"escaped\" quotes"
+function parseYamlString(quoted){
+  if (!quoted) return '';
+  if (quoted.startsWith('"') && quoted.endsWith('"')){
+    try { return JSON.parse(quoted); } catch { /* fall through */ }
+  }
+  return quoted.replace(/^"|"$/g, '');
+}
+
+function parsePicksFromFrontmatter(fm){
+  const lines = fm.split('\n');
+  const out = [];
+  let inPicks = false;
+  let current = null;
+  for (const line of lines){
+    if (/^picks\s*:/.test(line)){ inPicks = true; continue; }
+    if (!inPicks) continue;
+    if (/^\S/.test(line)) break; // hit next top-level key
+
+    const itemStart = line.match(/^\s*-\s*(product|brand)\s*:\s*(.+?)\s*$/);
+    if (itemStart){
+      if (current) out.push(current);
+      current = { [itemStart[1]]: parseYamlString(itemStart[2]) };
+      continue;
+    }
+    const fieldLine = line.match(/^\s+(blurb|body)\s*:\s*(.+?)\s*$/);
+    if (fieldLine && current){
+      current[fieldLine[1]] = parseYamlString(fieldLine[2]);
+    }
+  }
+  if (current) out.push(current);
+  return out;
+}
+
+window.loadFromExisting = async (slug) => {
+  const res = await fetch('/api/lists');
+  const lists = await res.json();
+  const list = lists.find(l => l.slug === slug);
+  if (!list) return;
+  const fm = list.frontmatter;
+  const get = (key) => {
+    const m = fm.match(new RegExp('^' + key + ':\\s*(.+?)\\s*$', 'm'));
+    return m ? parseYamlString(m[1]) : '';
+  };
+  document.getElementById('title').value = get('title');
+  document.getElementById('slug').value = slug;
+  document.getElementById('slug').dataset.touched = '1';
+  document.getElementById('intro').value = get('intro');
+  document.getElementById('lede').value = get('lede');
+  document.getElementById('metaDescription').value = get('metaDescription');
+  document.getElementById('outro').value = get('outro');
+  picks = parsePicksFromFrontmatter(fm);
+  expandedBlurbs.clear();
+  updateMetaCount();
+  updateLedeCount();
+  renderPicks();
+  render();
+};
+
+function buildIndex(){
+  SEARCH_INDEX = [];
+  for (const e of DATA){
+    SEARCH_INDEX.push({
+      kind: 'brand',
+      ref: e.slug,
+      name: e.name,
+      sub: e.town || '—',
+      image: e.logoPath ? '/' + e.logoPath : null,
+      category: e.csvCategory || 'Brand',
+      brandName: e.name,
+    });
+    for (const p of (e.products || [])){
+      const productSlug = slugify(p.title);
+      if (!productSlug) continue;
+      SEARCH_INDEX.push({
+        kind: 'product',
+        ref: `${e.slug}/${productSlug}`,
+        name: p.title,
+        sub: e.name,
+        image: p.image_url || null,
+        category: p.category || 'other',
+        brandName: e.name,
+      });
+    }
+  }
+}
+
+function render(){
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  const filtered = SEARCH_INDEX.filter(item => {
+    if (activeTab === 'product' && item.kind !== 'product') return false;
+    if (activeTab === 'brand' && item.kind !== 'brand') return false;
+    if (['apparel','glassware','accessory'].includes(activeTab)){
+      if (item.kind !== 'product') return false;
+      if (item.category !== activeTab) return false;
+    }
+    if (q){
+      const hay = (item.name + ' ' + item.sub + ' ' + item.brandName).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  }).slice(0, 200);
+  const grid = document.getElementById('pickable');
+  const inPicks = new Set(picks.map(p => p.product || p.brand));
+  grid.innerHTML = filtered.map(item => `
+    <div class="item ${inPicks.has(item.ref) ? 'selected' : ''}" data-kind="${item.kind}" data-ref="${item.ref}">
+      ${item.image
+        ? `<img class="thumb" src="${item.image}" alt="" referrerpolicy="no-referrer" onerror="this.style.background='var(--cream-2)';this.removeAttribute('src')" />`
+        : `<div class="thumb"></div>`}
+      <div class="meta">
+        <strong>${escapeHtml(item.name)}</strong>
+        <span>${item.kind === 'brand' ? 'Brand · ' + escapeHtml(item.sub) : escapeHtml(item.sub)}</span>
+      </div>
+    </div>
+  `).join('') || '<div class="empty">No matches</div>';
+  grid.querySelectorAll('.item').forEach(el => el.addEventListener('click', () => {
+    const kind = el.dataset.kind, ref = el.dataset.ref;
+    const idx = picks.findIndex(p => (p.product || p.brand) === ref);
+    if (idx >= 0){
+      picks.splice(idx, 1);
+    } else {
+      picks.push(kind === 'brand' ? { brand: ref } : { product: ref });
+    }
+    renderPicks();
+    render();
+  }));
+}
+
+function escapeHtml(s){
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+}
+
+// Per-pick "blurb expanded" state, keyed by ref. Persists across renders.
+const expandedBlurbs = new Set();
+
+function renderPicks(){
+  document.getElementById('picksCount').textContent = picks.length;
+  const list = document.getElementById('picks');
+  if (picks.length === 0){
+    list.innerHTML = '<div class="empty">Click items on the right to add picks.</div>';
+    return;
+  }
+  list.innerHTML = picks.map((p, i) => {
+    const ref = p.product || p.brand;
+    const item = SEARCH_INDEX.find(x => x.ref === ref) || { name: ref, sub: '?', image: null, kind: p.product ? 'product' : 'brand' };
+    const hasBlurb = !!(p.blurb && p.blurb.trim());
+    const hasBody  = !!(p.body  && p.body.trim());
+    const hasAny   = hasBlurb || hasBody;
+    const expanded = expandedBlurbs.has(ref) || hasAny;
+    const toggleLabel = hasAny ? '✏ Edit copy' : (expanded ? 'Cancel' : '+ Add copy');
+    const aiHidden = AI_ENABLED ? '' : 'hidden';
+    return `
+      <div class="pick ${expanded ? 'expanded' : ''} ${hasBlurb ? 'has-blurb' : ''}" data-i="${i}" data-ref="${escapeHtml(ref)}">
+        <div class="pick-row">
+          <span class="ord">${String(i+1).padStart(2,'0')}</span>
+          ${item.image
+            ? `<img class="thumb" src="${item.image}" alt="" referrerpolicy="no-referrer" onerror="this.style.background='var(--cream-2)';this.removeAttribute('src')" />`
+            : `<div class="thumb"></div>`}
+          <div class="meta">
+            <strong>${escapeHtml(item.name)}</strong>
+            <span>${item.kind === 'brand' ? 'Brand' : escapeHtml(item.sub)}</span>
+          </div>
+          <div class="pick-actions">
+            <button class="ghost blurb-toggle ${hasAny ? 'has' : ''}" onclick="toggleBlurb(${i})">${toggleLabel}</button>
+            <button class="ghost" onclick="movePick(${i}, -1)">↑</button>
+            <button class="ghost" onclick="movePick(${i}, 1)">↓</button>
+            <button class="ghost" onclick="removePick(${i})">remove</button>
+          </div>
+        </div>
+        <div class="pick-detail">
+          <div class="pick-field">
+            <span class="pick-field-label">Blurb · the headline beat</span>
+            <textarea class="blurb-ta" data-i="${i}"
+              placeholder="One or two sentences. Specific — color, fit, the reference, the local context."
+              oninput="updateBlurb(${i}, this.value)"
+            >${escapeHtml(p.blurb || '')}</textarea>
+            <div class="pick-field-meta">
+              <span class="blurb-counter">${(p.blurb || '').length} chars · ~100–180 ideal</span>
+              <button class="ai-btn pick-gen-blurb" type="button" ${aiHidden}
+                onclick="generateBlurb(${i})" title="Generate blurb for this pick">
+                <span class="spark">✨</span> Generate
+              </button>
+            </div>
+          </div>
+          <div class="pick-field">
+            <span class="pick-field-label">Body · 3–5 sentences (long-form, SEO)</span>
+            <textarea class="body-ta" data-i="${i}"
+              placeholder="A paragraph: neighborhood, what they actually do, why this piece, what makes it different."
+              oninput="updateBody(${i}, this.value)"
+            >${escapeHtml(p.body || '')}</textarea>
+            <div class="pick-field-meta">
+              <span class="body-counter">${(p.body || '').length} chars · ~400–700 ideal</span>
+              <button class="ai-btn pick-gen-body" type="button" ${aiHidden}
+                onclick="generateBody(${i})" title="Generate body paragraph for this pick">
+                <span class="spark">✨</span> Generate
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+window.toggleBlurb = (i) => {
+  const ref = picks[i].product || picks[i].brand;
+  if (expandedBlurbs.has(ref)){
+    // Collapse — but only if the blurb is empty (otherwise stays open since we always show non-empty)
+    expandedBlurbs.delete(ref);
+  } else {
+    expandedBlurbs.add(ref);
+  }
+  renderPicks();
+};
+
+window.updateBlurb = (i, value) => {
+  picks[i] = { ...picks[i], blurb: value };
+  const pickEl = document.querySelector(`.pick[data-i="${i}"]`);
+  const counter = pickEl?.querySelector('.blurb-counter');
+  if (counter) counter.textContent = `${value.length} chars · ~100–180 ideal`;
+  if (pickEl){
+    pickEl.classList.toggle('has-blurb', !!value.trim());
+    const hasAny = !!value.trim() || !!(picks[i].body || '').trim();
+    const toggle = pickEl.querySelector('.blurb-toggle');
+    if (toggle) toggle.classList.toggle('has', hasAny);
+  }
+};
+
+window.updateBody = (i, value) => {
+  picks[i] = { ...picks[i], body: value };
+  const pickEl = document.querySelector(`.pick[data-i="${i}"]`);
+  const counter = pickEl?.querySelector('.body-counter');
+  if (counter) counter.textContent = `${value.length} chars · ~400–700 ideal`;
+  if (pickEl){
+    const hasAny = !!value.trim() || !!(picks[i].blurb || '').trim();
+    const toggle = pickEl.querySelector('.blurb-toggle');
+    if (toggle) toggle.classList.toggle('has', hasAny);
+  }
+};
+
+window.movePick = (i, dir) => {
+  const j = i + dir;
+  if (j < 0 || j >= picks.length) return;
+  [picks[i], picks[j]] = [picks[j], picks[i]];
+  renderPicks();
+};
+window.removePick = (i) => {
+  picks.splice(i, 1);
+  renderPicks();
+  render();
+};
+
+document.getElementById('search').addEventListener('input', render);
+document.getElementById('tabs').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-tab]');
+  if (!btn) return;
+  activeTab = btn.dataset.tab;
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === activeTab));
+  render();
+});
+document.getElementById('title').addEventListener('input', e => {
+  const slugInput = document.getElementById('slug');
+  if (!slugInput.dataset.touched){
+    slugInput.value = slugify(e.target.value);
+  }
+});
+document.getElementById('slug').addEventListener('input', e => {
+  e.target.dataset.touched = '1';
+});
+document.getElementById('newBtn').addEventListener('click', () => {
+  document.getElementById('title').value = '';
+  document.getElementById('slug').value = '';
+  document.getElementById('slug').dataset.touched = '';
+  document.getElementById('intro').value = '';
+  document.getElementById('lede').value = '';
+  document.getElementById('metaDescription').value = '';
+  document.getElementById('outro').value = '';
+  picks = [];
+  updateMetaCount();
+  updateLedeCount();
+  renderPicks();
+  render();
+});
+
+document.getElementById('metaDescription').addEventListener('input', updateMetaCount);
+document.getElementById('lede').addEventListener('input', updateLedeCount);
+
+document.getElementById('saveBtn').addEventListener('click', async () => {
+  const title = document.getElementById('title').value.trim();
+  const slug = document.getElementById('slug').value.trim();
+  const intro = document.getElementById('intro').value.trim();
+  const lede  = document.getElementById('lede').value.trim();
+  const metaDescription = document.getElementById('metaDescription').value.trim();
+  const outro = document.getElementById('outro').value.trim();
+  const status = document.getElementById('status');
+  if (!title || !slug){ status.textContent = 'Title and slug required'; status.className = 'status err'; return; }
+  if (picks.length === 0){ status.textContent = 'Add at least one pick'; status.className = 'status err'; return; }
+  status.textContent = 'Saving…'; status.className = 'status';
+  const res = await fetch('/api/save', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ slug, title, intro, lede, metaDescription, outro, picks }),
+  });
+  const body = await res.json();
+  if (body.ok){
+    status.textContent = `Saved → ${body.path}. Run \`npm run dev\` to preview /lists/${slug}/`;
+    status.className = 'status ok';
+    loadLists();
+  } else {
+    status.textContent = body.error || 'Save failed';
+    status.className = 'status err';
+  }
+});
+
+document.getElementById('genIntroBtn').addEventListener('click', generateIntro);
+document.getElementById('genLedeBtn').addEventListener('click', generateLede);
+document.getElementById('genMetaBtn').addEventListener('click', generateMeta);
+document.getElementById('genOutroBtn').addEventListener('click', generateOutro);
+document.getElementById('autoFillBtn').addEventListener('click', autoFillEmpty);
+
+renderPicks();
+updateMetaCount();
+updateLedeCount();
+loadData();
+loadLists();
+loadConfig();
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+---
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import AnnouncementBar from '../components/AnnouncementBar.astro';
+import '../styles/styles.css';
+
+const {
+  title = 'Regular Goods — Merch from the best independent breweries in Washington',
+  description = '',
+  bodyClass = '',
+  announcement = 'Thousands of products from your favorite WA establishments',
+  activeNav = '',
+  jsonLd = null,
+} = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>{title}</title>
+{description && <meta name="description" content={description} />}
+{description && <meta property="og:description" content={description} />}
+<meta property="og:title" content={title} />
+<meta property="og:type" content="website" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght,SOFT@9..144,0,300..900,30..100;9..144,1,300..900,30..100&family=Geist:wght@300..700&family=JetBrains+Mono:wght@400;500&family=Roboto+Flex:opsz,slnt,wdth,wght,GRAD@8..144,-10..0,25..151,100..1000,-200..150&display=swap"
+  rel="stylesheet"
+/>
+{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+</head>
+<body class={bodyClass}>
+<AnnouncementBar text={announcement} />
+<Nav active={activeNav} />
+<slot />
+<Footer />
+</body>
+</html>

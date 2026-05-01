@@ -1,0 +1,16 @@
+---
+const { items = [] } = Astro.props;
+// Pad to at least 16 names, then double for seamless scroll.
+let names = items.slice(0, 16);
+if (names.length && names.length < 16){
+  names = [...names, ...items.slice(0, 16 - names.length)];
+}
+const doubled = [...names, ...names];
+---
+<div class="container">
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      {doubled.map(n => <span>{n}</span>)}
+    </div>
+  </div>
+</div>

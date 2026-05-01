@@ -1,0 +1,152 @@
+---
+import { getCollection } from 'astro:content';
+import Site from '../../layouts/Site.astro';
+import EstabCard from '../../components/EstabCard.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { resolvePicks } from '../../lib/data.js';
+import { shortenBrand, shortProductNoun } from '../../lib/format.js';
+
+export async function getStaticPaths(){
+  const lists = await getCollection('lists');
+  return lists.map(entry => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const resolved = resolvePicks(entry.data.picks);
+const missing = resolved.filter(r => r.kind === 'missing');
+const renderable = resolved.filter(r => r.kind !== 'missing');
+const anyDetail = renderable.some(r => r.blurb || r.body);
+const description = entry.data.metaDescription || entry.data.intro || '';
+
+function detailHref(r){
+  if (r.kind === 'product') return r.data.product_url || r.data.establishment.merchLink || r.data.establishment.website || '#';
+  if (r.kind === 'brand')   return r.data.merchLink || r.data.website || '#';
+  return '#';
+}
+function detailImage(r){
+  if (r.kind === 'product') return r.data.local_image ? `/images/${r.data.local_image}` : (r.data.image_url || null);
+  if (r.kind === 'brand')   return r.data.logoPath ? '/' + r.data.logoPath : null;
+  return null;
+}
+function detailLabel(r){
+  if (r.kind === 'product'){
+    const brand = shortenBrand(r.data.establishment.name);
+    const noun = shortProductNoun(r.data.title, r.data.category);
+    return { brand, name: r.data.title || noun };
+  }
+  if (r.kind === 'brand'){
+    return { brand: shortenBrand(r.data.name), name: r.data.name };
+  }
+  return { brand: '', name: '' };
+}
+
+// JSON-LD ItemList for the picks — gives search engines a structured view of
+// the list. Each item is a ListItem pointing to the merch page and naming the
+// brand/product.
+const itemListEl = renderable.map((r, i) => {
+  const { brand, name } = detailLabel(r);
+  return {
+    '@type': 'ListItem',
+    position: i + 1,
+    name: `${brand} · ${name}`,
+    url: detailHref(r),
+  };
+});
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: entry.data.title,
+  description,
+  numberOfItems: renderable.length,
+  itemListElement: itemListEl,
+};
+---
+<Site
+  title={`${entry.data.title} — Regular Goods`}
+  description={description}
+  jsonLd={jsonLd}
+  activeNav="lists"
+>
+
+  <article>
+
+    <section class="browse-hero" style="padding-bottom:24px">
+      <div class="container">
+        <h1>{entry.data.title}</h1>
+        {entry.data.intro && <p class="dek">{entry.data.intro}</p>}
+      </div>
+    </section>
+
+    {entry.data.lede && (
+      <section class="list-lede">
+        <div class="container">
+          {entry.data.lede.split(/\n{2,}/).map(para => para.trim()).filter(Boolean).map(para => (
+            <p>{para}</p>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section style="padding:24px 0 24px">
+      <div class="container">
+        <div class="product-grid">
+          {renderable.map(r => {
+            if (r.kind === 'product') return <ProductCard p={r.data} />;
+            if (r.kind === 'brand')   return <EstabCard e={r.data} />;
+            return null;
+          })}
+        </div>
+        {missing.length > 0 && (
+          <p style="margin-top:32px;color:var(--ink-mute);font-size:13px;font-family:'JetBrains Mono',monospace;">
+            {missing.length} pick{missing.length === 1 ? '' : 's'} couldn't be resolved: {missing.map(m => m.ref).join(', ')}
+          </p>
+        )}
+      </div>
+    </section>
+
+    {anyDetail && (
+      <section class="list-details">
+        <div class="container">
+          <ol class="list-details-row">
+            {renderable.map((r, i) => {
+              const href = detailHref(r);
+              const img = detailImage(r);
+              const { brand, name } = detailLabel(r);
+              const heading = `${String(i + 1).padStart(2, '0')}. ${brand} — ${name}`;
+              return (
+                <li class="list-detail">
+                  <span class="num">{String(i + 1).padStart(2, '0')}</span>
+                  <a class="thumb-wrap" href={href} target="_blank" rel="noopener" aria-label={`${brand} · ${name}`}>
+                    {img
+                      ? <img class="thumb" src={img} alt={`${brand} ${name}`} loading="lazy" />
+                      : <div class="thumb thumb-empty" />}
+                  </a>
+                  <div class="copy">
+                    <h2>
+                      <a href={href} target="_blank" rel="noopener">{heading}</a>
+                    </h2>
+                    {r.blurb && <p class="lede">{r.blurb}</p>}
+                    {r.body && <p class="body">{r.body}</p>}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </section>
+    )}
+
+    {entry.data.outro && (
+      <section class="list-outro">
+        <div class="container">
+          <p>{entry.data.outro}</p>
+        </div>
+      </section>
+    )}
+
+  </article>
+
+</Site>

@@ -1,0 +1,95 @@
+---
+import Site from '../layouts/Site.astro';
+---
+<Site title="For brands — Regular Goods" activeNav="for-brands">
+
+  <section class="browse-hero browse-hero--centered" style="padding-bottom:24px">
+    <div class="container">
+      <h1>You have fans, <em>let them show it.</em></h1>
+      <p>We help independent Washington brands turn loyal customers into walking ads. Wherever you are with merch — already shipping, sitting on a stack of tees, or thinking about it for the first time — we'd love to hear from you.</p>
+    </div>
+  </section>
+
+  <section class="fb-section">
+    <div class="container">
+      <form id="fb-form" class="fb-form" novalidate>
+        <div class="fb-row">
+          <div class="fb-field">
+            <label for="fb-brand">Brand <span class="req">*</span></label>
+            <input id="fb-brand" name="brand" type="text" required autocomplete="organization" />
+          </div>
+          <div class="fb-field">
+            <label for="fb-name">Your name <span class="req">*</span></label>
+            <input id="fb-name" name="name" type="text" required autocomplete="name" />
+          </div>
+        </div>
+
+        <div class="fb-field">
+          <label for="fb-email">Your email <span class="req">*</span></label>
+          <input id="fb-email" name="email" type="email" required autocomplete="email" />
+        </div>
+
+        <div class="fb-field">
+          <label for="fb-situation">Where you're at <span class="req">*</span></label>
+          <select id="fb-situation" name="situation" required>
+            <option value="" disabled selected>Pick the closest fit…</option>
+            <option value="have-shop">We have an online merch shop and want to be featured</option>
+            <option value="merch-no-shop">We have merch, but no online shop</option>
+            <option value="no-merch">We don't yet have merch</option>
+          </select>
+        </div>
+
+        <div class="fb-field">
+          <label for="fb-message">Anything else? <span class="opt">Optional</span></label>
+          <textarea id="fb-message" name="message" rows="5" placeholder="Tell us about your brand, your fans, what you're hoping for…"></textarea>
+        </div>
+
+        <div class="fb-actions">
+          <button type="submit" class="btn-primary">Get in touch <span aria-hidden="true">→</span></button>
+          <span class="fb-foot">We read everything. Reply within a few days.</span>
+        </div>
+
+        <div id="fb-status" class="fb-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+</Site>
+
+<script>
+  const form = document.getElementById('fb-form');
+  const status = document.getElementById('fb-status');
+  const SITUATION_LABELS = {
+    'have-shop':     'We have an online merch shop and want to be featured',
+    'merch-no-shop': 'We have merch, but no online shop',
+    'no-merch':      "We don't yet have merch",
+  };
+
+  if (form){
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const fd = new FormData(form);
+      const brand = (fd.get('brand') || '').toString().trim();
+      const name = (fd.get('name') || '').toString().trim();
+      const email = (fd.get('email') || '').toString().trim();
+      const situationKey = (fd.get('situation') || '').toString();
+      const situationLabel = SITUATION_LABELS[situationKey] || situationKey;
+      const message = (fd.get('message') || '').toString().trim();
+
+      const subject = `Brand interest — ${brand}`;
+      const bodyLines = [
+        `Brand: ${brand}`,
+        `From:  ${name} <${email}>`,
+        `Where: ${situationLabel}`,
+        '',
+        message ? `Notes:\n${message}` : '(no additional notes)',
+      ];
+      const href = `mailto:hello@regulargoods.co?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+
+      window.location.href = href;
+      if (status) status.textContent = "Opening your email app… if nothing happens, drop us a line at hello@regulargoods.co.";
+    });
+  }
+</script>

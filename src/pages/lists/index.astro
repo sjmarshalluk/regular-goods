@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import Site from '../../layouts/Site.astro';
+import ListCard from '../../components/ListCard.astro';
+
+const lists = (await getCollection('lists')).sort((a, b) => {
+  const da = a.data.pubDate?.getTime() || 0;
+  const db = b.data.pubDate?.getTime() || 0;
+  return db - da;
+});
+---
+<Site title="Lists — Regular Goods" activeNav="lists">
+  <section class="browse-hero" style="padding-bottom:24px">
+    <div class="container">
+      <h1>Editorial <em>lists.</em></h1>
+      <p>Hand-picked rundowns of the merch we love right now.</p>
+    </div>
+  </section>
+
+  <section style="padding:24px 0 96px">
+    <div class="container">
+      {lists.length === 0 ? (
+        <p style="color:var(--ink-mute);font-size:14px;">No lists yet — run <code>npm run admin</code> to compose the first one.</p>
+      ) : (
+        <div class="lists-grid">
+          {lists.map(l => <ListCard list={l} />)}
+        </div>
+      )}
+    </div>
+  </section>
+</Site>
